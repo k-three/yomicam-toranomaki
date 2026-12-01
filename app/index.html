@@ -166,6 +166,7 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 18px;border-bottom:2px
 .ev.t-kmove{background:var(--kids);color:#fff}
 .ev.t-alert{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
 .ev.t-visit{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.ev.t-walk{background:var(--kids-soft);color:var(--kids-ink);border:1px solid var(--kids)}
 .ev.t-away{background:repeating-linear-gradient(45deg,var(--surface2),var(--surface2) 6px,var(--bg) 6px,var(--bg) 12px);color:var(--muted);border:1px dashed var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:4px}
@@ -497,10 +498,23 @@ body.staging{padding-bottom:110px}
 <section id="tab-kids" hidden>
   <div class="card">
     <h2>こどもマスタ</h2>
-    <p class="help">出典：<b>利用申込書兼同意書（確定情報）</b>。曜日固定の参加曜日にチェック。<b>利用開始日</b>を入れると、その日から虎の巻に出ます（空欄なら最初から）。先に登録しておけば開始日に何かする必要はありません。スポット参加・欠席・個別の下校時刻変更（保護者連絡）は「虎の巻」タブの当日調整で行います。📷撮影不可＝写真・動画の掲載を希望しない児童（虎の巻に自動表示）。🚫送迎不要＝保護者が送迎する児童（OCSIなど。送迎便の計算から除外され、参加人数には含まれます）。</p>
+    <p class="help">出典：<b>利用申込書兼同意書（確定情報）</b>。曜日固定の参加曜日にチェック。<b>利用開始日</b>を入れると、その日から虎の巻に出ます（空欄なら最初から）。先に登録しておけば開始日に何かする必要はありません。スポット参加・欠席・個別の下校時刻変更（保護者連絡）は「虎の巻」タブの当日調整で行います。📷撮影不可＝写真・動画の掲載を希望しない児童（虎の巻に自動表示）。🚫送迎不要＝保護者が送迎する児童（OCSIなど。送迎便の計算から除外され、参加人数には含まれます）。<b>拠点のすぐ近く（青少年センターなど）にいて歩いて迎えに行く子は、下の「🚶 徒歩お迎え」に登録してください。</b></p>
     <p class="mroNote">🔒 この設定の編集は管理者のみです。変更が必要なときは「📮 要望」タブから連絡してください。</p>
     <div class="tblwrap"><table class="grid" id="kidsTable"></table></div>
     <button class="btn" id="addKid" style="margin-top:10px">＋ こどもを追加</button>
+  </div>
+  <div class="card">
+    <h2>🚶 徒歩お迎え（拠点のすぐ近くにいるこども）</h2>
+    <p class="help">青少年センター（図書館の施設内）など、<b>車を出さずに歩いて迎えに行く</b>こどもを登録します。登録すると、そのこどもが参加する日は<b>自動で</b>担当1名の「徒歩お迎え」の時間が確保されます（その時間だけ見守りの人数から外れ、送迎便の担当にも入りません）。送迎便には入らず、こども人数には入ったままです。
+    <br><b>出る</b>＝拠点を出る時刻、<b>戻る</b>＝こどもと拠点に着く時刻（＝<b>来所時刻</b>）。会場が文化センターでも図書館でも同じ時間で扱います。<b>ふだん行く人</b>が出勤していない日は、その時間に手のあいているメンバー（在館の人を優先）が自動で選ばれ、要注意事項に出ます。
+    <br>その日だけ時刻や担当を変えるときは「虎の巻」タブの<b>当日調整</b>で。</p>
+    <p class="mroNote">🔒 この設定の編集は管理者のみです。変更が必要なときは「📮 要望」タブから連絡してください。</p>
+    <div class="tblwrap"><table class="grid" id="walkTable"></table></div>
+    <div style="margin-top:10px">
+      <select id="addWalk" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface)">
+        <option value="">＋ こどもを追加…</option>
+      </select>
+    </div>
   </div>
   <div class="card">
     <h2>参加曜日の変更（開始日つき）</h2>
@@ -637,6 +651,7 @@ body.staging{padding-bottom:110px}
       <tr><th>巡回</th><td>第一交通以外は1便で2校巡回OK（毎回拠点へ戻らなくてよい）。<b>第一交通は1回1校→拠点のみ</b>。ただし<b>先に乗ったこどもの乗車時間が40分を超えるぶんは巡回の評価を下げ</b>、一度拠点へ戻って別便にできるならそちらを選ぶ（便の組み方は40分を目安に、要注意事項に出すのは60分を超えたときだけ）</td></tr>
       <tr><th>直行</th><td>13:00集合からでは間に合わない便は拠点を経由せず学校へ直行（運行前チェックは出発地で実施・虎の巻に表示）</td></tr>
       <tr><th>車両</th><td>ハイエース：こども6名・<b>14:00まで自然学校にある</b>（14:00以降に回すのが原則。下校が14:00前でほかに車がない便だけ使い「ハイエース（要確認）」を出す）／自家用車・タクシー：3名</td></tr>
+      <tr><th>徒歩お迎え</th><td>拠点のすぐ近くにいるこども（青少年センターなど）は<b>車を使わず1名が歩いて迎えに行く</b>。こどもマスタに時刻を登録しておけば参加日に自動で入り、担当はその時間だけ見守りから外れ、送迎便の担当にもならない。ふだんの担当が出勤していなければ、その時間に手のあいている人（在館を優先）を自動で選ぶ</td></tr>
       <tr><th>行先担当</th><td><b>自然学校は基本ハイエースが対応</b>、難しければこの限りでない。メンバーのこどもが参加する日はその学校をそのメンバー優先（同じく余裕なければこの限りでない）</td></tr>
       <tr><th>情報締切</th><td>2営業日前（スクリレ・保護者連絡・第一交通への依頼も同じ。9月は本永さんの予定も確認）</td></tr>
       <tr><th>見守り</th><td>在館2名以上を維持。1名以下になる時間帯は自動警告（頻発時は事務局へ応援依頼）</td></tr>
@@ -723,7 +738,7 @@ body.staging{padding-bottom:110px}
     <p class="help" id="csvMsg" hidden></p>
     <h3>それぞれの中身</h3>
     <div class="tblwrap"><table class="grid"><thead><tr><th>ファイル</th><th>1行の単位</th><th>主な列</th></tr></thead><tbody>
-      <tr><td><b>こども一覧</b></td><td>こども1人</td><td>学校・学年・組・参加曜日・週あたり日数・利用開始日・参加曜日の変更履歴・下校時刻（曜日別）・送迎不要（常時）・撮影不可・メモ</td></tr>
+      <tr><td><b>こども一覧</b></td><td>こども1人</td><td>学校・学年・組・参加曜日・週あたり日数・利用開始日・参加曜日の変更履歴・下校時刻（曜日別）・送迎不要（常時）・徒歩お迎え・撮影不可・メモ</td></tr>
       <tr><td><b>日別の集計</b></td><td>1日</td><td>曜日・開所／休所・区分（通常／長期休暇／休所）・会場・こども人数・うちスポット・欠席連絡・送迎不要・送迎した人数・便数・第一交通・未割当・出勤メンバー数</td></tr>
       <tr><td><b>日別×こども</b></td><td>その日に来た1人</td><td>日付・こども・学校・学年・通常／スポット・下校時刻とその出どころ・送迎の有無・来所時刻・便・担当</td></tr>
       <tr><td><b>保護者連絡</b></td><td>連絡1件</td><td>日付・こども・種別（欠席／スポット／下校時刻変更／送迎不要のみ）・下校時刻・送迎不要・来所時刻・メモ</td></tr>
@@ -859,6 +874,7 @@ body.staging{padding-bottom:110px}
       <tr><td><b>在館のメンバーに緊急で送迎に出てもらう</b></td><td>「送迎の調整」→「🔧 手動の便」の担当に、<b>在館の役割のメンバーも出てきます</b>（名前のうしろに「（在館）」と付きます）。自動の計算では今までどおり送迎の役割の人だけを使うので、ふだんの計画は変わりません。<br>車両・定員を入れていない人は<b>自家用車（3名）</b>として計算し、その旨を警告で出します。違う場合は「メンバー・車両」タブで車両と定員を入れてください。送迎に出ている間は拠点の見守りから外して数えます。</td></tr>
       <tr><td><b>この便はこの人に担当してほしい／自動の計算と違う組み方にしたい</b></td><td>「送迎の調整」→<b>「🔧 手動の便」</b>で、担当・巡回順・<b>乗せるこども</b>まで指定します。同じ学校を1便目と2便目で分けたいときは、手動の便を2つ作ってそれぞれにこどもを入れてください。時間的に無理があるときは警告が出ますが、<b>指定した形はそのまま残ります</b>（下校時刻に間に合わない場合は赤い「到着が遅い」）。</td></tr>
       <tr><td><b>「この連絡、だれがいつ入れたの？」を調べたい</b></td><td><b>「🕘 変更履歴」タブ</b>（管理者のみ）。<b>対象日</b>（変更された予定の日。終了を空にするとその1日だけ）、<b>こども</b>、<b>内容のことば</b>でしぼりこめます。条件を入れるとすべての記録から探します。</td></tr>
+      <tr><td><b>歩いて迎えに行くこどもがいる（青少年センターなど）</b></td><td><b>「👧 こども」タブ →「🚶 徒歩お迎え」</b>に、出る時刻・戻る時刻（＝来所）・ふだん行く人・場所を登録します。登録すればその子が参加する日は<b>自動で</b>担当1名の時間が確保され、その時間だけ見守りの人数から外れます（送迎便の担当にも入りません）。車は使わず、こども人数には入ったままです。その日だけ変えるときは「当日調整」の「🚶 徒歩お迎え」で。</td></tr>
       <tr><td><b>見学・来客がある</b></td><td>「当日調整」→「来訪予定」に時間・用件・対応するメンバーを登録。対応中はそのメンバーが見守りから外れる前提で計算されます。</td></tr>
       <tr><td><b>新しいこどもが来月から利用開始</b></td><td>こどもタブで登録し、<b>利用開始日</b>を入れておく。その日から自動で虎の巻に出ます。当日に何かする必要はありません。</td></tr>
       <tr><td><b>参加曜日が来月から変わる</b></td><td>こどもタブの「参加曜日の変更（開始日つき）」に、開始日と変更後の曜日を登録。当日に直す必要はありません。</td></tr>
@@ -980,7 +996,7 @@ let DAY_START=750, DAY_END=1155; // 通常は 12:30 - 19:15（長期休暇は開
 const PXM=2; // px per minute
 /* 画面の版。スマホで古い版が残っていないか確かめるための目印。
    中身を直したら必ず上げる（マニュアルタブの最後とヘッダーの🚐に出る） */
-const APP_VERSION="2026-11-19";
+const APP_VERSION="2026-12-01";
 const SET={preArrival:5, board:20, unload:5, preCheck:20, mergeGap:10, hiaceFrom:840, maxRide:80, rideSoft:40, rideWarn:60, minStaff:3, stayMax:40, waitWarn:20};
 // hiaceFrom=840（14:00）: ハイエースはふだん14:00まで自然学校にある。
 //   ただし使える日もあるので「使えない」と決めつけず、14:00より前はなるべく
@@ -1194,6 +1210,22 @@ function setNoRide(ds,cid,on){
     !(n.date===ds&&n.childId===cid&&n.kind==="normal"&&!n.time&&!n.memo&&!n.noRide));
   stage("保護者連絡",`${childName(cid)}：${on?"この日は送迎不要（保護者が送迎）":"送迎不要を取り消し"}`,ds,cid);
 }
+/* 徒歩お迎え：送迎便を使わず、メンバー1名が歩いて迎えに行くこども。
+   青少年センター（図書館の施設内）のように、拠点のすぐ近くにいる子のため。
+   こどもマスタに「出る時刻・戻る時刻・ふだん行く人・場所」を登録しておけば、
+   参加する日は自動でその時間が1名ぶんふさがる（見守りの人数から外れ、
+   送迎便の担当にも割り当てられない）。その日だけ変えるときは当日調整で。
+   送り迎えの時間は会場（文化センター・図書館）がちがっても同じ扱いにしている。 */
+function walkPlanOf(c,day){
+  const w=c&&c.walk; if(!w||!w.from||!w.to)return null;
+  const ov=(day&&day.walks&&day.walks[c.id])||{};
+  const from=ov.from||w.from, to=ov.to||w.to;
+  const s=toMin(from), e=toMin(to);
+  if(!Number.isFinite(s)||!Number.isFinite(e)||e<=s)return null;
+  return {cid:c.id,s,e,from,to,place:w.place||"",
+    staff:ov.staff||w.staff||"", byDay:!!(ov.staff||ov.from||ov.to)};
+}
+const walkOn=c=>!!(c&&c.walk&&c.walk.from&&c.walk.to);
 const noRideOn=(ds,cid)=>(state.parentNotes||[]).some(n=>
   n.date===ds&&n.childId===cid&&n.kind!=="absent"&&n.noRide);
 const childName=cid=>{if(!cid)return "（こども未選択）";const c=(state.children||[]).find(x=>x.id===cid);return c?(c.kana||c.name):cid};
@@ -1698,7 +1730,7 @@ function renderRequests(){
 let dayRO=false;
 const DAY_BLANK=()=>({venue:"",absent:[],spots:[],timeOverrides:{},staffOff:[],taxiOn:false,taxiOrdered:false,
   taxiOrderAt:"",taxiOrderPlan:"",
-  notes:"",visits:[],pins:{},kidPins:{},evEdits:{},evCustom:[],customRuns:[],staffExtra:[],staffTimes:{}});
+  notes:"",visits:[],pins:{},kidPins:{},evEdits:{},evCustom:[],customRuns:[],staffExtra:[],staffTimes:{},walks:{}});
 function getDay(ds){
   if(!state.days[ds]){
     const fresh=DAY_BLANK();
@@ -1906,7 +1938,10 @@ function planDay(ds,over){
     // その日だけ「保護者が送るので送迎不要」。こども人数には入れたまま、送迎からだけ外す
     const nrNote=dayNotes.find(n=>n.childId===c.id&&n.kind!=="absent"&&n.noRide);
     const noRideDay=!!nrNote;
-    const noRide=!!c.selfTransport||noRideDay;
+    /* 徒歩お迎えの子は送迎便に入れない（歩いて迎えに行くので車は使わない）。
+       こども人数には入ったまま */
+    const walk=walkPlanOf(c,day);
+    const noRide=!!c.selfTransport||noRideDay||!!walk;
     const sp=ov?null:specialOf(c);
     const own=(c.times||{})[dow]||"";               // このこども固有の下校時刻（曜日別）
     const t=ov||sp?.time||own||state.dismissal[c.school]?.[dow]?.[c.grade]||"";
@@ -1916,8 +1951,8 @@ function planDay(ds,over){
     if(own&&(ov||sp)&&(ov||sp.time)!==own)
       overwritten.push({c,own,to:ov||sp.time,by:ov?"保護者連絡":"特別下校時刻"});
     res.attendees.push({...c,time:t,spot:spot&&!fixed,override:!!ov,special:!!sp,ownTime:!ov&&!sp&&!!own,timeSrc:src,
-      selfTransport:noRide,noRideDay,alwaysSelf:!!c.selfTransport,
-      noRideMemo:nrNote?.memo||"",arriveAt:nrNote?.arrive||""});
+      selfTransport:noRide,noRideDay,alwaysSelf:!!c.selfTransport,walk,
+      noRideMemo:nrNote?.memo||"",arriveAt:walk?walk.to:(nrNote?.arrive||"")});
     if(!t&&!noRide&&!res.breakMode) warnings.push({lv:"alert",tag:"時刻未設定",text:`${c.name}（${schoolOf(c.school).short}${c.grade}年）の下校時刻が未設定。学校マスタか当日調整で入力してください`});
   }
   // 組を指定した通知があるのに、その学年に組が未入力のこどもがいると取りこぼす。
@@ -2066,8 +2101,12 @@ function planDay(ds,over){
   const bySchool={};
   if(!res.breakMode)
     res.attendees.filter(a=>a.time&&!a.selfTransport&&!coveredIds.has(a.id)).forEach(a=>{(bySchool[a.school]??=[]).push(a)});
-  const selfKids=res.breakMode?[]:res.attendees.filter(a=>a.selfTransport);
+  /* 送迎便に出てこない子は「保護者が送迎」と「徒歩でお迎え」で分ける。
+     どちらも便には入らないが、現場ですることがまるで違うため */
+  const walkKids=res.breakMode?[]:res.attendees.filter(a=>a.walk);
+  const selfKids=res.breakMode?[]:res.attendees.filter(a=>a.selfTransport&&!a.walk);
   res.selfKids=selfKids;   // 送迎便のところにも出す（便に出てこない理由が分かるように）
+  res.walkKids=walkKids;
   if(selfKids.length) warnings.push({lv:"info",tag:"保護者送迎",
     text:`送迎不要（保護者が送迎）：${selfKids.map(k=>`${kanaOf(k)}${
       k.arriveAt?`＝${k.arriveAt}来所`:"＝来所時刻が未定"}${k.alwaysSelf?"（いつも）":"（この日だけ）"}`).join("・")}。${
@@ -2084,6 +2123,7 @@ function planDay(ds,over){
   const drivers=onDuty.filter(s=>s.role==="drive"||(s.role==="taxi"&&(day.taxiOn||pinnedIds.has(s.id))));
   // 拠点で見守りに入れる人（送迎・私用外出・来訪対応・勤務時間外の人は除いて数える）
   const baseStaff=onDuty.filter(s=>s.role==="base"||s.role==="drive");
+  let dayWalks=[];   // 徒歩お迎え（担当を決めたもの）。下で中身を入れる
   function coverAt(t,rts,extra,reasons){
     let n=0;
     for(const s of baseStaff){
@@ -2095,6 +2135,8 @@ function planDay(ds,over){
       if(aw){reasons&&reasons.add(`${s.name}：${aw.label||"外出"}`);continue}
       const vv=dayVisits.find(v=>v.host===s.id&&t>=v.s&&t<v.e);
       if(vv){reasons&&reasons.add(`${s.name}：来訪対応`);continue}
+      const wk=dayWalks.find(w=>w.staff===s.id&&t>=w.s&&t<w.e);
+      if(wk){reasons&&reasons.add(`${s.name}：徒歩お迎え`);continue}
       n++;
     }
     return n;
@@ -2165,10 +2207,49 @@ function planDay(ds,over){
   // --- 不在時間帯・来訪対応（運転手の使えない時間） ---
   const dayVisits=(day.visits||[]).map(v=>({s:toMin(v.from),e:toMin(v.to),host:v.host,label:v.label}))
     .filter(v=>v.s!=null&&v.e!=null&&v.e>v.s);
+  /* --- 徒歩お迎えの担当を決める ---
+     マスタの「ふだん行く人」が出勤していればその人。出勤していない・未設定なら、
+     その時間に手のあいている人を選ぶ。在館の役割の人を先に選び、送迎の人は
+     あとにする（送迎に出られる人を温存するため）。誰も空いていなければ警告 */
+  for(const k of walkKids){
+    const w=k.walk; if(!w)continue;
+    const busy=id=>{
+      const st=state.staff.find(x=>x.id===id); if(!st)return true;
+      const wt=day.staffTimes?.[id];
+      if(wt?.from&&toMin(wt.from)!=null&&w.s<toMin(wt.from))return true;
+      if(wt?.to&&toMin(wt.to)!=null&&w.e>toMin(wt.to))return true;
+      if((st.awayTimes||[]).some(a=>Number(a.dow)===dow&&toMin(a.from)!=null&&toMin(a.to)!=null
+        &&w.s<toMin(a.to)&&toMin(a.from)<w.e))return true;
+      if(dayVisits.some(v=>v.host===id&&w.s<v.e&&v.s<w.e))return true;
+      if(dayWalks.some(x=>x.staff===id&&w.s<x.e&&x.s<w.e))return true;
+      return false;
+    };
+    const usual=w.staff&&onDuty.find(s=>s.id===w.staff&&s.role!=="taxi")?w.staff:"";
+    let staff=usual&&!busy(usual)?usual:"";
+    let why=staff?"":(w.staff?(usual?"ふだんの担当がふさがっている":"ふだんの担当が出勤していない"):"担当が未設定");
+    if(!staff){
+      const free=onDuty.filter(s=>s.role!=="taxi"&&!busy(s.id));
+      staff=(free.find(s=>s.role==="base")||free[0])?.id||"";
+    }
+    dayWalks.push({...w,staff,why:staff?why:"",kid:k});
+  }
+  res.walks=dayWalks;
+  if(dayWalks.length){
+    const nm=id=>state.staff.find(s=>s.id===id)?.name||"";
+    const miss=dayWalks.filter(w=>!w.staff);
+    if(miss.length) warnings.push({lv:"alert",tag:"徒歩お迎え",
+      text:`${miss.map(w=>`${kanaOf(w.kid)}（${w.from}〜${w.to}）`).join("・")}の徒歩お迎えに行ける人がいません。その時間に手のあいているメンバーがいないため、勤務時間・来訪予定を見直すか、臨時出勤を入れてください`});
+    const ok=dayWalks.filter(w=>w.staff);
+    if(ok.length) warnings.push({lv:ok.some(w=>w.why)?"warn":"info",tag:"徒歩お迎え",
+      text:ok.map(w=>`${kanaOf(w.kid)}：${w.from}〜${w.to} ${w.place||"お迎え"}（担当 ${nm(w.staff)}${
+        w.why?`／${w.why}ため代わりに選びました`:""}）`).join("　")+`。この時間は担当が見守りから外れます。当日調整で変えられます`});
+  }
+
   function driverBlocks(sid){
     const s=state.staff.find(x=>x.id===sid); if(!s)return[];
     const bl=(s.awayTimes||[]).filter(w=>Number(w.dow)===dow).map(w=>({s:toMin(w.from),e:toMin(w.to)}));
     dayVisits.filter(v=>v.host===sid).forEach(v=>bl.push({s:v.s,e:v.e}));
+    dayWalks.filter(w=>w.staff===sid).forEach(w=>bl.push({s:w.s,e:w.e}));
     const wt=day.staffTimes?.[sid];
     if(wt?.from&&toMin(wt.from)!=null)bl.push({s:0,e:toMin(wt.from)});
     if(wt?.to&&toMin(wt.to)!=null)bl.push({s:toMin(wt.to),e:1441});
@@ -2593,6 +2674,9 @@ function buildEvents(res){
       push(id,{s:toMin(w.from),e:toMin(w.to),type:"t-away",label:w.label||"外出",detail:`私用等で不在（毎週${DOWS[w.dow]}）。この間は見守り・送迎に入れません`});
     for(const v of dayVisits.filter(v=>v.host===id))
       push(id,{s:v.s,e:v.e,type:"t-visit",label:`来訪対応：${v.label||"来訪"}`,detail:"ご案内・説明・質疑に専任。見学者と児童が1対1にならないよう、必ず運営メンバーの視界内で"});
+    for(const w of (res.walks||[]).filter(w=>w.staff===id))
+      push(id,{s:w.s,e:w.e,type:"t-walk",label:`徒歩お迎え：${kanaOf(w.kid)}`,
+        detail:`${w.place||"近くの施設"}まで歩いてお迎え。この間は見守りに入れません。${fmt(w.e)}に拠点着・コドモン入館打刻`});
     const wt=res.day.staffTimes?.[id];
     const dft=`この日の勤務：${wt?.from||fmt(OPEN)}〜${wt?.to||fmt(CLOSE)}`;
     if(wt?.from&&toMin(wt.from)>OPEN) push(id,{s:OPEN,e:toMin(wt.from),type:"t-away",label:"出勤前",detail:dft});
@@ -2633,6 +2717,12 @@ function buildEvents(res){
     const m=toMin(k.arriveAt); if(!Number.isFinite(m))continue;
     kidsEv.push({s:m,e:m+5,type:"t-kmove",label:`来所：${kanaOf(k)}（保護者送迎）`,
       detail:`送迎便ではなく保護者が連れてきます。出迎え・コドモン入館打刻${k.noRideMemo?`／${k.noRideMemo}`:""}`});
+  }
+  // 歩いて迎えに行く子も便には出てこないので、ここに出す
+  for(const w of res.walks||[]){
+    const nm=state.staff.find(s=>s.id===w.staff)?.name||"担当未定";
+    kidsEv.push({s:w.s,e:w.e,type:"t-walk",label:`徒歩お迎え：${kanaOf(w.kid)}`,
+      detail:`${w.place||"近くの施設"}まで歩いてお迎え（担当：${nm}）。${fmt(w.e)}に拠点着・コドモン入館打刻`});
   }
   for(const u of res.unassigned||[])
     kidsEv.push({s:u.job.time,e:u.job.time+waitOf(u.job.school),type:"t-alert",label:`❗未割当 ${S(u.job.school).short}下校（${u.kids.map(kanaOf).join("・")}）`,detail:"乗せる車がありません。第一交通をONにする／メンバーの出勤を確認／時刻調整を検討してください"});
@@ -2703,11 +2793,11 @@ function applyRoleUI(){
 function lockMasterTables(){
   if(!mastersLocked()) return;
   {const w=document.getElementById("waitDef"); if(w)w.disabled=true}
-  ["kidsTable","staffTable","disTable","spTable","venueTable","travelTable","meetTable","termTable","dcTable","ctTable"].forEach(id=>{
+  ["kidsTable","staffTable","disTable","spTable","venueTable","travelTable","meetTable","termTable","dcTable","ctTable","walkTable"].forEach(id=>{
     const t=document.getElementById(id); if(!t)return;
     t.querySelectorAll("input,select,textarea,button").forEach(el=>{el.disabled=true});
   });
-  ["addKid","addStaff","addSp","addTerm","addDc"].forEach(id=>{
+  ["addKid","addStaff","addSp","addTerm","addDc","addWalk"].forEach(id=>{
     const b=document.getElementById(id); if(b)b.disabled=true;
   });
 }
@@ -3029,6 +3119,21 @@ function renderDayEdit(plan){
           ${extraCands.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}
         </select>
       </div></div>
+    ${(plan.walks||[]).length?`<h3>🚶 徒歩お迎え（この日だけの変更）</h3>
+    ${(plan.walks||[]).map(w=>{
+      const c=state.children.find(x=>x.id===w.cid)||{};
+      const m=c.walk||{};
+      return `<div class="att" data-wrow="${esc(w.cid)}">
+        <b>${esc(kanaOf(w.kid))}</b>
+        <span class="tlab">出る</span><input type="time" value="${esc((day.walks?.[w.cid]||{}).from||"")}" data-dw="from" placeholder="${esc(m.from||"")}" title="空欄ならいつもの ${esc(m.from||"")}">
+        <span class="tlab">戻る</span><input type="time" value="${esc((day.walks?.[w.cid]||{}).to||"")}" data-dw="to" placeholder="${esc(m.to||"")}" title="空欄ならいつもの ${esc(m.to||"")}">
+        <span class="tlab">担当</span><select data-dw="staff">
+          <option value="">自動（いまは ${esc(state.staff.find(s=>s.id===w.staff)?.name||"行ける人なし")}）</option>
+          ${state.staff.filter(s=>s.role!=="taxi").map(s=>`<option value="${s.id}" ${(day.walks?.[w.cid]||{}).staff===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}
+        </select>
+        <small style="color:var(--muted)">いつもは ${esc(m.from||"--")}〜${esc(m.to||"--")}${m.place?`・${esc(m.place)}`:""}</small>
+      </div>`}).join("")}
+    <p class="help" style="margin:4px 0 0">空欄のままなら「👧 こども」タブに登録したいつもの設定で動きます。この日だけ遅らせたい・別の人が行くときに入れてください。</p>`:""}
     <h3>来訪予定（見学など・対応1名専任）</h3>
     ${(day.visits||[]).map((v,i)=>{
       const hn=state.staff.find(s=>s.id===v.host)?.name||"未設定";
@@ -3135,6 +3240,21 @@ function renderDayEdit(plan){
     day.visits.splice(Number(el.dataset.unvisit),1);
     stage("当日調整",`来訪予定を削除（${v?.from||""}〜${v?.to||""} ${v?.label||""}）`);renderPlan();
   });
+  document.querySelectorAll("[data-wrow]").forEach(row=>{
+    const cid=row.dataset.wrow;
+    const c=state.children.find(x=>x.id===cid)||{};
+    row.querySelectorAll("[data-dw]").forEach(el=>el.onchange=()=>{
+      const d=getDay(currentDate);
+      d.walks??={}; d.walks[cid]={...(d.walks[cid]||{}),[el.dataset.dw]:el.value};
+      if(!d.walks[cid].from&&!d.walks[cid].to&&!d.walks[cid].staff)delete d.walks[cid];
+      const F={from:"出る時刻",to:"戻る時刻",staff:"担当"};
+      const v=el.dataset.dw==="staff"
+        ? (state.staff.find(s=>s.id===el.value)?.name||"自動")
+        : (el.value||"いつもどおり");
+      stage("当日調整",`${c.kana||c.name}：徒歩お迎えの${F[el.dataset.dw]}を「${v}」に変更`,currentDate,cid);
+      renderPlan();
+    });
+  });
   document.getElementById("vAdd").onclick=()=>{
     const from=document.getElementById("vFrom").value,to=document.getElementById("vTo").value;
     const label=document.getElementById("vLabel").value.trim(),host=document.getElementById("vHost").value;
@@ -3167,6 +3287,21 @@ function renderRuns(plan){
       k.noRideMemo?`・${esc(k.noRideMemo)}`:""}</small></span>`).join("")}</div>
     <p class="help" style="margin:6px 0 0">この${selfKids.length}名は<b>送迎便に入りません</b>（お迎えに行きません）。来所はするので、こども人数には入っています。${
       selfKids.some(k=>!k.arriveAt)?'<b style="color:var(--warn)">来所時刻が未定の子は、保護者に確認して入れてください</b>（こどもタブの保護者連絡、または当日調整）。':"来所時刻はタイムラインにも出ます。"}</p>
+  </div>`:"";
+  /* 歩いて迎えに行く子。便には出てこないので、ここに時間と担当を出す */
+  const walks=plan.walks||[];
+  const walkCard=walks.length?`<div class="run" style="border-left-color:var(--kids)">
+    <h3>🚶 歩いてお迎えに行くこども</h3>
+    <div class="stops">${walks.map(w=>{
+      const nm=state.staff.find(s=>s.id===w.staff)?.name||"";
+      return `<span class="stop"${w.staff?' style="background:var(--kids-soft);color:var(--kids-ink)"':' style="background:var(--alert-soft);color:var(--alert)"'}>${
+        esc(kanaOf(w.kid))}<b>${esc(w.from)}〜${esc(w.to)}</b><small>${
+        esc(w.place||"お迎え")}・担当 ${nm?esc(nm):"未定"}</small></span>`;
+    }).join("")}</div>
+    <p class="help" style="margin:6px 0 0">${walks.some(w=>!w.staff)
+      ?'<b style="color:var(--alert)">行ける人がいません</b>。勤務時間・来訪予定を見直すか、臨時出勤を入れてください。'
+      :`担当は<b>この時間だけ見守りから外れます</b>（送迎便の担当にも入りません）。戻る時刻が<b>来所</b>です。`}
+      車は使いません。時刻や担当をこの日だけ変えるときは「当日調整」、いつもの設定は「👧 こども」タブの徒歩お迎えで。</p>
   </div>`:"";
   const unCards=(plan.unassigned||[]).map(u=>`<div class="run" style="border-left-color:var(--alert)">
     <h3>❗ 未割当：${esc(schoolOf(u.job.school).short)}（${esc(u.kids.map(kanaOf).join("・"))}）</h3>
@@ -3321,8 +3456,8 @@ function renderRuns(plan){
     });
   }
   if(!plan.runs.length&&!unCards){host.innerHTML=`<h2>送迎便</h2>${adjBar}<p class="help">この日は送迎便がありません（参加児童なし、または下校時刻未設定）。</p>${
-    selfCard?`<div class="runs">${selfCard}</div>`:""}`;bindPins();return}
-  if(!plan.runs.length){host.innerHTML=`<h2>送迎便</h2>${adjBar}<div class="runs">${unCards}${selfCard}</div>`;bindPins();return}
+    walkCard||selfCard?`<div class="runs">${walkCard}${selfCard}</div>`:""}`;bindPins();return}
+  if(!plan.runs.length){host.innerHTML=`<h2>送迎便</h2>${adjBar}<div class="runs">${unCards}${walkCard}${selfCard}</div>`;bindPins();return}
   const V=plan.venue;
   const venueAt=m=>(V.early&&V.switchMin&&m<V.switchMin)?V.early:V.main;
   host.innerHTML=`<h2>送迎便（${plan.runs.length}便）<span style="font-size:12px;color:var(--muted);font-weight:500">　各校で下校＋待機（既定${waitDefault()}分）を含む</span></h2>${adjBar}<div class="runs">${plan.runs.map(r=>{
@@ -3355,7 +3490,7 @@ function renderRuns(plan){
       <div class="stops">${stops.join("")}</div>
       <div class="cap">${cap}<span>こども ${r.onboard}/${r.cap}名</span></div>
     </div>`;
-  }).join("")}${unCards}${selfCard}</div>`;
+  }).join("")}${unCards}${walkCard}${selfCard}</div>`;
   bindPins();
 }
 
@@ -3475,7 +3610,7 @@ function renderLegend(){
   document.getElementById("legend").innerHTML=[
     ["var(--drive)","移動"],["var(--drive-soft)","乗車・待機"],["var(--surface2)","運行前チェック"],
     ["var(--base-soft)","在館・見守り"],["var(--base)","集まり・引き渡し"],["var(--kids-soft)","こども"],
-    ["var(--warn-soft)","来訪対応"],["var(--surface2)","外出（斜線）"],
+    ["var(--warn-soft)","来訪対応"],["var(--kids-soft)","徒歩お迎え"],["var(--surface2)","外出（斜線）"],
   ].map(([c,l])=>`<span><i style="background:${c};border:1px solid var(--line)"></i>${l}</span>`).join("");
 }
 
@@ -3553,9 +3688,61 @@ function renderKids(){
       stage("こどもマスタ",`${c.kana||c.name} を削除`,null,c.id);renderKids();renderPlan();
     };
   });
+  renderWalks();
   renderDayChanges();
   renderParentNotes();
   lockMasterTables();
+}
+/* 徒歩お迎えの登録（こどもマスタの一部）。
+   行が増えるのは「＋ こどもを追加」で選んだときだけなので、並べ替えで迷う心配はない */
+function renderWalks(){
+  const t=document.getElementById("walkTable"); if(!t)return;
+  const kids=state.children.filter(c=>c.walk);
+  const nm=c=>esc(c.kana||c.name||"（名前なし）");
+  t.innerHTML=`<thead><tr><th>こども</th><th>出る</th><th>戻る（＝来所）</th><th>ふだん行く人</th><th>場所</th><th></th></tr></thead><tbody>${
+    kids.map(c=>{
+      const w=c.walk||{};
+      const bad=!w.from||!w.to||(toMin(w.from)!=null&&toMin(w.to)!=null&&toMin(w.to)<=toMin(w.from));
+      return `<tr data-id="${c.id}" style="${bad?"background:var(--warn-soft)":""}">
+      <td><b>${nm(c)}</b><small style="color:var(--muted)">${esc(schoolOf(c.school)?.short||"")}${esc(String(c.grade??""))}年</small></td>
+      <td><input type="time" value="${esc(w.from||"")}" data-wf="from" ${w.from?"":'style="border-color:var(--warn)"'}></td>
+      <td><input type="time" value="${esc(w.to||"")}" data-wf="to" ${w.to?"":'style="border-color:var(--warn)"'}></td>
+      <td><select data-wf="staff"><option value="">決めない（手のあいている人）</option>${
+        state.staff.filter(s=>s.role!=="taxi").map(s=>`<option value="${s.id}" ${s.id===w.staff?"selected":""}>${esc(s.name)}</option>`).join("")}</select></td>
+      <td><input type="text" value="${esc(w.place||"")}" data-wf="place" style="width:11em" placeholder="例：青少年センター"></td>
+      <td><button class="del" data-wdel>✕</button></td></tr>`}).join("")
+    ||'<tr><td colspan="6" style="color:var(--muted)">登録なし</td></tr>'}</tbody>`;
+  t.querySelectorAll("tr[data-id]").forEach(tr=>{
+    const c=state.children.find(x=>x.id===tr.dataset.id); if(!c)return;
+    const F={from:"出る時刻",to:"戻る時刻",staff:"ふだん行く人",place:"場所"};
+    tr.querySelectorAll("[data-wf]").forEach(el=>el.onchange=()=>{
+      c.walk={...(c.walk||{}),[el.dataset.wf]:el.value};
+      const v=el.dataset.wf==="staff"?(state.staff.find(s=>s.id===el.value)?.name||"決めない"):(el.value||"（空）");
+      stage("徒歩お迎え",`${c.kana||c.name}：${F[el.dataset.wf]}を「${v}」に変更`,null,c.id);
+      renderWalks();renderPlan();
+    });
+    tr.querySelector("[data-wdel]").onclick=()=>{
+      if(!confirm(`${c.kana||c.name} の徒歩お迎えの登録を消しますか？\n消すと、送迎便に乗せる前提の計算に戻ります。`))return;
+      delete c.walk;
+      stage("徒歩お迎え",`${c.kana||c.name}：徒歩お迎えの登録を削除`,null,c.id);
+      renderWalks();renderPlan();
+    };
+  });
+  const sel=document.getElementById("addWalk");
+  if(sel){
+    const cand=state.children.filter(c=>!c.walk)
+      .sort((a,b)=>String(a.kana||a.name).localeCompare(String(b.kana||b.name),"ja"));
+    sel.innerHTML='<option value="">＋ こどもを追加…</option>'+cand.map(c=>
+      `<option value="${c.id}">${esc(c.kana||c.name)}（${esc(schoolOf(c.school)?.short||"")}${esc(String(c.grade??""))}年）</option>`).join("");
+    sel.onchange=()=>{
+      const c=state.children.find(x=>x.id===sel.value); if(!c)return;
+      c.walk={from:"",to:"",staff:"",place:""};
+      stage("徒歩お迎え",`${c.kana||c.name}：徒歩お迎えに追加`,null,c.id);
+      renderWalks();renderPlan();
+      const el=document.querySelector(`#walkTable tr[data-id="${c.id}"] [data-wf="from"]`);
+      if(el){el.focus({preventScroll:true});el.closest("tr").scrollIntoView({block:"center",behavior:"smooth"})}
+    };
+  }
 }
 function renderDayChanges(){
   const t=document.getElementById("dcTable"); if(!t)return;
@@ -4391,7 +4578,7 @@ const daysTxt=a=>(a||[]).slice().sort().map(d=>DOWS[d]).join("");
 function csvKidsRows(){
   const today=todayStr();
   const rows=[["こどもID","名前","よびな","学校","学年","組","参加曜日（現在）","週あたり日数",
-    "利用開始日","参加曜日の変更履歴","送迎不要（常時）","撮影不可",
+    "利用開始日","参加曜日の変更履歴","送迎不要（常時）","徒歩お迎え","撮影不可",
     "下校時刻_月","下校時刻_火","下校時刻_水","下校時刻_木","下校時刻_金","メモ"]];
   for(const c of state.children){
     const nowDays=daysOf(c,today);
@@ -4400,7 +4587,9 @@ function csvKidsRows(){
       .map(x=>`${x.from}〜${daysTxt(x.days)||"なし"}${x.memo?`（${x.memo}）`:""}`).join(" / ");
     rows.push([c.id,c.name,c.kana||"",schoolOf(c.school).name,c.grade,c.klass||"",
       daysTxt(nowDays),nowDays.length,c.startFrom||"",chg,
-      c.selfTransport?"はい":"いいえ",c.noPhoto?"はい":"いいえ",
+      c.selfTransport?"はい":"いいえ",
+      walkOn(c)?`${c.walk.from}〜${c.walk.to}${c.walk.place?`（${c.walk.place}）`:""}`:"",
+      c.noPhoto?"はい":"いいえ",
       ...[1,2,3,4,5].map(d=>(c.times||{})[d]||""),c.memo||""]);
   }
   return rows;
@@ -4473,7 +4662,7 @@ function csvAttRows(f,t){
       const w=where.get(a.id);
       rows.push([ds,csvDow(ds),a.id,a.name,a.kana||"",schoolOf(a.school).name,a.grade,a.klass||"",
         a.spot?"スポット":"通常", a.time||"", a.timeSrc||"",
-        a.selfTransport?"送迎不要（保護者）":w?"送迎あり":un.has(a.id)?"未割当":"（便なし）",
+        a.walk?"徒歩お迎え":a.selfTransport?"送迎不要（保護者）":w?"送迎あり":un.has(a.id)?"未割当":"（便なし）",
         a.arriveAt||"", w?`第${w.no}便`:"", w?w.drv:"", a.noRideMemo||""]);
     }
   });
