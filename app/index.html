@@ -325,8 +325,13 @@ button.del[data-ovclr]:hover{border-color:var(--alert)}
 .pwform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
 .pwform label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
 .pwform input,.pwform select{font-size:14px;padding:6px 8px;min-width:200px}
+.pwform label.chkline{flex-direction:row;align-items:center;gap:6px;white-space:nowrap;
+  font-size:13px;color:var(--ink);padding-bottom:7px}
+.pwform label.chkline input[type=checkbox]{min-width:0;width:auto;padding:0;margin:0}
 @media (max-width:700px){.pwform{flex-direction:column;align-items:stretch}
-  .pwform input,.pwform select,.pwform button{width:100%}}
+  .pwform input,.pwform select,.pwform button{width:100%}
+  .pwform label.chkline{padding-bottom:0}
+  .pwform label.chkline input[type=checkbox]{width:auto}}
 .mroNote{display:none;color:var(--warn);font-size:12.5px;font-weight:700;margin:0 0 8px}
 body.mro .mroNote{display:block}
 /* 閲覧のみのパスワードで入ったとき。見るのは全部見えるが、入力欄には触れない */
@@ -779,14 +784,15 @@ body.staging{padding-bottom:110px}
     <h2>スポット利用の請求（月ごと）</h2>
     <p class="help">その月に<b>何回スポットで来たか</b>を数えて、請求額を出します。<b style="color:var(--alert)">こどもの名前が入ります。</b>置き場所と共有先にご注意ください。
     <br><b>数え方。</b>定期プラン（参加曜日が決まっているこども）は、<b>その月の予定回数を超えた分だけが有料</b>です。固定曜日を欠席すると振替の権利になるので、
-    <b>有料回数 ＝ スポット参加の回数 − 欠席の回数</b>（マイナスにはしません）で数えます。参加曜日のないこども（スポット専用）は予定回数が0なので、来た回数がそのまま有料になります。
+    <b>有料回数 ＝ スポット参加の回数 − 欠席の回数</b>（マイナスにはしません）で数えます。
+    <br><b>参加曜日のないこども（スポット専用）</b>は、<b>月に決まった回数までは無料</b>で、それを超えた分が有料です（いまは<b id="billFreeTxt">月1回まで無料</b>。下の「スポットの単価」で変えられます）。
     <br>自動の数え方が実態と違うときは、いちばん右の「有料回数を手で決める」に回数を入れてください（理由もいっしょに残してください）。<b>月をまたぐ振替</b>（先月休んだ分を今月来た、など）はここで調整します。空欄にすると自動の数え方に戻ります。</p>
     <div class="pwform" style="align-items:flex-end">
       <div><button class="btn" id="billPrev" style="padding:6px 12px;font-size:12.5px">◀ 前の月</button></div>
       <label>対象の月<input type="month" id="billYm"></label>
       <div><button class="btn" id="billNext" style="padding:6px 12px;font-size:12.5px">次の月 ▶</button></div>
       <div><button class="btn" id="billThis" style="padding:6px 12px;font-size:12.5px">今月</button></div>
-      <div><label style="display:flex;align-items:center;gap:6px;white-space:nowrap"><input type="checkbox" id="billOnly">請求のある子だけ</label></div>
+      <label class="chkline"><input type="checkbox" id="billOnly">請求のある子だけ</label>
       <div><button class="btn primary" id="billCsv">📊 この月をCSVで書き出し</button></div>
     </div>
     <p class="help" id="billHead"></p>
@@ -799,7 +805,7 @@ body.staging{padding-bottom:110px}
 
   <div class="card">
     <h3>スポットの単価</h3>
-    <p class="help">1回あたりの<b>税込</b>金額です。値上げ・値下げがあったら<b>行を足して</b>ください。古い行は残しておけば、過去の月は当時の単価のまま計算できます。<b>適用開始日</b>が空の行は「いちばん最初から」の意味です。その月の1日に有効な行の単価を使います。<span class="editnote"><br><b>変更は画面下の「✅ 決定して反映」を押すまでほかのメンバーには共有されません。</b></span></p>
+    <p class="help">1回あたりの<b>税込</b>金額と、<b>スポット専用のこどもが月に何回まで無料か</b>を決めます（0にすると最初から有料）。定期プランのこどもには無料の回数はありません（欠席ぶんの振替が無料になります）。値上げ・値下げがあったら<b>行を足して</b>ください。古い行は残しておけば、過去の月は当時の単価のまま計算できます。<b>適用開始日</b>が空の行は「いちばん最初から」の意味です。その月の1日に有効な行の単価を使います。<span class="editnote"><br><b>変更は画面下の「✅ 決定して反映」を押すまでほかのメンバーには共有されません。</b></span></p>
     <div class="tblwrap"><table class="grid" id="feeTable"></table></div>
     <div style="margin-top:8px"><button class="btn" id="addFee">＋ 単価を追加</button></div>
   </div>
@@ -906,7 +912,7 @@ body.staging{padding-bottom:110px}
       <tr><td><b>こどもが学校で待つ時間はいつ知らせるの</b></td><td><b>20分以上</b>になったときだけ「注意」で出ます（例：「まいが32分、古堅で待ちます」）。下校時刻タブで設定した待機（既定15分）どおりの待ちは、承知のうえのことなので知らせません。<br>同じ立ち寄りに下校時刻のちがうこどもがいるときは、<b>いちばん長く待つ子で見ます</b>。自動の便でも手動の便でも同じ基準です。</td></tr>
       <tr><td><b>在館のメンバーに緊急で送迎に出てもらう</b></td><td>「送迎の調整」→「🔧 手動の便」の担当に、<b>在館の役割のメンバーも出てきます</b>（名前のうしろに「（在館）」と付きます）。自動の計算では今までどおり送迎の役割の人だけを使うので、ふだんの計画は変わりません。<br>車両・定員を入れていない人は<b>自家用車（3名）</b>として計算し、その旨を警告で出します。違う場合は「メンバー・車両」タブで車両と定員を入れてください。送迎に出ている間は拠点の見守りから外して数えます。</td></tr>
       <tr><td><b>この便はこの人に担当してほしい／自動の計算と違う組み方にしたい</b></td><td>「送迎の調整」→<b>「🔧 手動の便」</b>で、担当・巡回順・<b>乗せるこども</b>まで指定します。同じ学校を1便目と2便目で分けたいときは、手動の便を2つ作ってそれぞれにこどもを入れてください。時間的に無理があるときは警告が出ますが、<b>指定した形はそのまま残ります</b>（下校時刻に間に合わない場合は赤い「到着が遅い」）。</td></tr>
-      <tr><td><b>月末にスポット利用の請求をまとめたい</b></td><td><b>「💴 請求」タブ</b>（管理者のみ）。月を選ぶと、こどもごとに<b>予定回数・参加回数・欠席・スポット・有料回数・請求額</b>が出ます。定期プランの子は<b>その月の予定回数を超えた分だけが有料</b>で、固定曜日を欠席した分の振替は無料になります。先月休んだ分を今月来た（月をまたぐ振替）のように自動では分からないときは、「有料回数を手で決める」に回数と理由を入れてください。<b>月が終わって、欠席・スポットの連絡がすべて入ってから</b>CSVに書き出してください。単価は同じタブの下にある「スポットの単価」で設定します。</td></tr>
+      <tr><td><b>月末にスポット利用の請求をまとめたい</b></td><td><b>「💴 請求」タブ</b>（管理者のみ）。月を選ぶと、こどもごとに<b>予定回数・参加回数・欠席・スポット・有料回数・請求額</b>が出ます。定期プランの子は<b>その月の予定回数を超えた分だけが有料</b>で、固定曜日を欠席した分の振替は無料になります。スポット専用の子は<b>月に決まった回数まで無料</b>（いまは月1回）で、超えた分が有料です。先月休んだ分を今月来た（月をまたぐ振替）のように自動では分からないときは、「有料回数を手で決める」に回数と理由を入れてください。<b>月が終わって、欠席・スポットの連絡がすべて入ってから</b>CSVに書き出してください。単価は同じタブの下にある「スポットの単価」で設定します。</td></tr>
       <tr><td><b>「この連絡、だれがいつ入れたの？」を調べたい</b></td><td><b>「🕘 変更履歴」タブ</b>（管理者のみ）。<b>対象日</b>（変更された予定の日。終了を空にするとその1日だけ）、<b>こども</b>、<b>内容のことば</b>でしぼりこめます。条件を入れるとすべての記録から探します。</td></tr>
       <tr><td><b>歩いて迎えに行くこどもがいる（青少年センターなど）</b></td><td><b>「👧 こども」タブ →「🚶 徒歩お迎え」</b>に、出る時刻・戻る時刻（＝来所）・ふだん行く人・場所を登録します。登録すればその子が参加する日は<b>自動で</b>担当1名の時間が確保され、その時間だけ見守りの人数から外れます（送迎便の担当にも入りません）。車は使わず、こども人数には入ったままです。その日だけ変えるときは「当日調整」の「🚶 徒歩お迎え」で。</td></tr>
       <tr><td><b>見学・来客がある</b></td><td>「当日調整」→「来訪予定」に時間・用件・対応するメンバーを登録。対応中はそのメンバーが見守りから外れる前提で計算されます。</td></tr>
@@ -1172,7 +1178,9 @@ function migrate(){
   state.dayChanges??=[];
   state.billAdj??=[];
   // スポットの単価（税込）。値上げ・値下げがあったら行を足して記録する
-  (state.settings??={}).spotFees??=[{id:uid(),from:"",fee:3300,memo:""}];
+  (state.settings??={}).spotFees??=[{id:uid(),from:"",fee:3300,free:1,memo:""}];
+  // スポット専用のこどもは月に何回まで無料か（既定1回）。0にすると最初から有料
+  (state.settings.spotFees||[]).forEach(f=>f.free??=1);
   if(state._v<8){
     // Slack表記は個人情報のためソースには持たせない（メンバータブで設定）
     state.shareUrl??="https://k-three.github.io/yomicam-toranomaki/";
@@ -4742,7 +4750,10 @@ function csvAttRows(f,t){
    定期プラン（参加曜日が決まっているこども）は、その月の予定回数を超えた分だけが有料。
    固定曜日を欠席すると振替の権利になるので
        有料回数 ＝ max(0, スポット参加の回数 − 欠席の回数)
-   で数える。参加曜日のないこども（スポット専用）は予定回数が0なので、来た回数がそのまま有料。
+   で数える。参加曜日のないこども（スポット専用）は振替の元になる予定がないので、
+   そのかわり月あたりの無料回数（既定1回）があり
+       有料回数 ＝ max(0, スポット参加の回数 − 無料回数)
+   で数える。どちらに当てはまるかは、その月に固定曜日が1つでも登録されていたかで決める。
    月をまたぐ振替は自動では分からないので、月ごと・こどもごとの手入力（state.billAdj）で上書きできる。 */
 const ymOf=ds=>String(ds||"").slice(0,7);
 const ym2=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -4761,11 +4772,19 @@ function ymShift(ym,n){
 const ymLabel=ym=>{const[y,m]=String(ym||"").split("-");return y&&m?`${y}年${Number(m)}月`:"—"};
 const yen=n=>"¥"+Number(n||0).toLocaleString("ja-JP");
 /* その日に有効な単価。適用開始日が空の行は「いちばん最初から」 */
-function spotFeeAt(ds){
+function spotFeeRow(ds){
   const list=(state.settings?.spotFees||[]).filter(f=>!f.from||f.from<=ds)
     .sort((a,b)=>String(a.from||"").localeCompare(String(b.from||"")));
-  const v=Number(list.length?list[list.length-1].fee:NaN);
+  return list.length?list[list.length-1]:null;
+}
+function spotFeeAt(ds){
+  const v=Number(spotFeeRow(ds)?.fee);
   return Number.isFinite(v)&&v>=0?v:0;
+}
+/* スポット専用のこどもが月に何回まで無料か */
+function spotFreeAt(ds){
+  const v=Number(spotFeeRow(ds)?.free);
+  return Number.isFinite(v)&&v>=0?Math.round(v):0;
 }
 const billAdjOf=(ym,cid)=>(state.billAdj||[]).find(x=>x.ym===ym&&x.childId===cid)||null;
 /* 1か月ぶんを数える。まとめて試算するので dayRO を立て、state.days に空の日を作らない */
@@ -4779,6 +4798,7 @@ function billMonth(ym){
     return e;
   };
   let openDays=0;
+  const openList=[];
   try{
     for(const ds of ymDates(ym)){
       const pl=planDay(ds);
@@ -4789,6 +4809,7 @@ function billMonth(ym){
         came.add(a.id);
         const e=get(a.id); e.attended++; if(a.spot)e.spot++;
       }
+      openList.push(ds);
       for(const c of state.children){
         if(!fixedOn(c,ds,pl.dow))continue;
         const e=get(c.id); e.planned++;
@@ -4796,17 +4817,22 @@ function billMonth(ym){
       }
     }
   }finally{dayRO=prev}
-  const fee=spotFeeAt(ym+"-01");
+  const fee=spotFeeAt(ym+"-01"), free=spotFreeAt(ym+"-01");
   const rows=[...per.values()].filter(e=>e.planned||e.attended)
     .map(e=>{
-      const auto=Math.max(0,e.spot-e.missed);
+      /* 定期プランは「予定回数を超えた分」＝スポット−欠席（振替は無料）。
+         スポット専用は月の無料回数を超えた分。
+         どちらかは、その月の開所日に固定曜日が1つでも登録されていたかで決める
+         （月のとちゅうで契約が変わった子は、定期プランとして扱う）。 */
+      const spotOnly=!openList.some(ds=>daysOf(e.c,ds).length>0);
+      const auto=spotOnly?Math.max(0,e.spot-free):Math.max(0,e.spot-e.missed);
       const adj=billAdjOf(ym,e.cid);
       const hand=!!adj&&adj.count!==""&&adj.count!=null&&Number.isFinite(Number(adj.count));
       const billable=hand?Math.max(0,Math.round(Number(adj.count))):auto;
-      return {...e,auto,billable,hand,memo:adj?.memo||"",fee,amount:billable*fee};
+      return {...e,auto,billable,hand,spotOnly,memo:adj?.memo||"",fee,amount:billable*fee};
     })
     .sort((a,b)=>String(a.c.kana||a.c.name||"").localeCompare(String(b.c.kana||b.c.name||""),"ja"));
-  return {ym,openDays,fee,rows,
+  return {ym,openDays,fee,free,rows,
     count:rows.reduce((t,r)=>t+r.billable,0),
     total:rows.reduce((t,r)=>t+r.amount,0)};
 }
@@ -4818,18 +4844,20 @@ function renderBill(){
   if(inp&&inp.value!==billYm) inp.value=billYm;
   const r=billMonth(billYm);
   const head=document.getElementById("billHead");
-  if(head) head.innerHTML=`<b>${esc(ymLabel(r.ym))}</b>　開所日 ${r.openDays}日　／　スポットの単価 <b>${yen(r.fee)}</b>（税込）${
+  const ft=document.getElementById("billFreeTxt");
+  if(ft) ft.textContent=r.free?`月${r.free}回まで無料`:"無料の回数なし";
+  if(head) head.innerHTML=`<b>${esc(ymLabel(r.ym))}</b>　開所日 ${r.openDays}日　／　スポットの単価 <b>${yen(r.fee)}</b>（税込）　／　スポット専用は<b>月${r.free}回まで無料</b>${
     r.fee?"":'　<b style="color:var(--alert)">単価が未設定です。下の「スポットの単価」で入れてください</b>'}`;
   const only=!!document.getElementById("billOnly")?.checked;
   const list=only?r.rows.filter(x=>x.billable||x.spot||x.hand):r.rows;
   const nm=c=>esc(c.kana||c.name||"（名前なし）");
   const num=(v,strong)=>`<td style="text-align:right">${strong?`<b>${v}</b>`:v}</td>`;
   t.innerHTML=`<thead><tr><th>こども</th><th>プラン</th><th>予定回数</th><th>参加回数</th><th>欠席</th>
-    <th>スポット</th><th>振替（無料）</th><th>有料回数</th><th>請求額</th>
+    <th>スポット</th><th title="定期プランは振替、スポット専用は月の無料ぶん">無料分</th><th>有料回数</th><th>請求額</th>
     <th>有料回数を手で決める</th><th>理由</th></tr></thead><tbody>${
     list.map(x=>{
       const days=daysOf(x.c,r.ym+"-01");
-      const plan=days.length?`週${days.length}（${daysTxt(days)}）`:"スポットのみ";
+      const plan=x.spotOnly?`スポットのみ（月${r.free}回まで無料）`:`週${days.length||"—"}（${daysTxt(days)||"—"}）`;
       const furi=Math.max(0,x.spot-x.billable);
       return `<tr data-bid="${esc(x.cid)}"${x.hand?' style="background:var(--kids-soft)"':''}>
         <td><b>${nm(x.c)}</b><small style="color:var(--muted)">${esc(schoolOf(x.c.school)?.short||"")}${esc(String(x.c.grade??""))}年</small></td>
@@ -4874,19 +4902,21 @@ function renderBill(){
 function renderFees(){
   const t=document.getElementById("feeTable"); if(!t)return;
   const sorted=[...(state.settings?.spotFees||[])].sort((a,b)=>String(a.from||"").localeCompare(String(b.from||"")));
-  t.innerHTML=`<thead><tr><th>適用開始日</th><th>税込単価（1回）</th><th>メモ</th><th></th></tr></thead><tbody>${
+  t.innerHTML=`<thead><tr><th>適用開始日</th><th>税込単価（1回）</th><th>無料の回数（スポット専用・月あたり）</th><th>メモ</th><th></th></tr></thead><tbody>${
     sorted.map(f=>`<tr data-fid="${esc(f.id)}">
       <td><input type="date" value="${esc(f.from||"")}" data-ff="from"></td>
       <td><input type="number" min="0" step="1" style="width:7em" value="${esc(String(f.fee??""))}" data-ff="fee"> 円</td>
+      <td><input type="number" min="0" step="1" style="width:5em" value="${esc(String(f.free??1))}" data-ff="free"> 回まで無料</td>
       <td><input type="text" style="width:14em" value="${esc(f.memo||"")}" placeholder="例：2027年度から改定" data-ff="memo"></td>
       <td><button class="del" data-fdel>✕</button></td></tr>`).join("")
-    ||'<tr><td colspan="4" style="color:var(--muted)">単価が未設定です</td></tr>'}</tbody>`;
+    ||'<tr><td colspan="5" style="color:var(--muted)">単価が未設定です</td></tr>'}</tbody>`;
   t.querySelectorAll("tr[data-fid]").forEach(tr=>{
     const f=(state.settings?.spotFees||[]).find(x=>x.id===tr.dataset.fid); if(!f)return;
-    const L={from:"適用開始日",fee:"単価",memo:"メモ"};
+    const L={from:"適用開始日",fee:"単価",free:"無料の回数",memo:"メモ"};
     tr.querySelectorAll("[data-ff]").forEach(el=>el.onchange=()=>{
-      f[el.dataset.ff]=el.dataset.ff==="fee"?Math.max(0,Math.round(Number(el.value)||0)):el.value;
-      stage("請求",`スポットの単価：${L[el.dataset.ff]}を「${el.dataset.ff==="fee"?yen(f.fee):(el.value||"（空）")}」に変更`);
+      const k=el.dataset.ff;
+      f[k]=(k==="fee"||k==="free")?Math.max(0,Math.round(Number(el.value)||0)):el.value;
+      stage("請求",`スポットの単価：${L[k]}を「${k==="fee"?yen(f.fee):k==="free"?f.free+"回":(el.value||"（空）")}」に変更`);
       renderBill();
     });
     tr.querySelector("[data-fdel]").onclick=()=>{
@@ -4900,15 +4930,15 @@ function renderFees(){
 function billCsvRows(ym){
   const r=billMonth(ym);
   const rows=[["月","こどもID","名前","よびな","学校","学年","プラン","予定回数","参加回数",
-    "欠席","スポット","振替（無料）","有料回数","自動の有料回数","手入力","理由","単価（税込）","請求額"]];
+    "欠席","スポット","無料分","有料回数","自動の有料回数","手入力","理由","単価（税込）","無料回数（スポット専用）","請求額"]];
   for(const x of r.rows){
     const days=daysOf(x.c,ym+"-01");
     rows.push([ymLabel(ym),x.cid,x.c.name||"",x.c.kana||"",schoolOf(x.c.school)?.name||"",x.c.grade??"",
-      days.length?`週${days.length}（${daysTxt(days)}）`:"スポットのみ",
+      x.spotOnly?"スポットのみ":`週${days.length||"—"}（${daysTxt(days)||"—"}）`,
       x.planned,x.attended,x.missed,x.spot,Math.max(0,x.spot-x.billable),
-      x.billable,x.auto,x.hand?"はい":"いいえ",x.memo,r.fee,x.amount]);
+      x.billable,x.auto,x.hand?"はい":"いいえ",x.memo,r.fee,x.spotOnly?r.free:"",x.amount]);
   }
-  rows.push([ymLabel(ym),"","合計","","","","","","","","","",r.count,"","","",r.fee,r.total]);
+  rows.push([ymLabel(ym),"","合計","","","","","","","","","",r.count,"","","",r.fee,"",r.total]);
   return rows;
 }
 (function(){
@@ -4920,7 +4950,7 @@ function billCsvRows(ym){
   document.getElementById("billThis").onclick=()=>go(ymOf(todayStr()));
   document.getElementById("billOnly").onchange=()=>renderBill();
   document.getElementById("addFee").onclick=()=>{
-    const f={id:uid(),from:todayStr(),fee:spotFeeAt(todayStr())||0,memo:""};
+    const f={id:uid(),from:todayStr(),fee:spotFeeAt(todayStr())||0,free:spotFreeAt(todayStr()),memo:""};
     ((state.settings??={}).spotFees??=[]).push(f);
     stage("請求",`スポットの単価：${f.from}からの行を追加`);
     renderBill();
