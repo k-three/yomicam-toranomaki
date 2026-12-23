@@ -465,6 +465,7 @@ body.staging{padding-bottom:110px}
   <button class="tab" data-tab="req" id="reqTab">📮 要望</button>
   <button class="tab" data-tab="csv" id="csvTab" hidden>📊 書き出し</button>
   <button class="tab" data-tab="hist" id="histTab" hidden>🕘 変更履歴</button>
+  <button class="tab" data-tab="bill" id="billTab" hidden>💴 請求</button>
 </nav>
 
 <div class="card noprint" id="roNote" hidden>
@@ -772,6 +773,38 @@ body.staging{padding-bottom:110px}
   </div>
 </section>
 
+<!-- ============ 請求（スポット利用） ============ -->
+<section id="tab-bill" hidden>
+  <div class="card">
+    <h2>スポット利用の請求（月ごと）</h2>
+    <p class="help">その月に<b>何回スポットで来たか</b>を数えて、請求額を出します。<b style="color:var(--alert)">こどもの名前が入ります。</b>置き場所と共有先にご注意ください。
+    <br><b>数え方。</b>定期プラン（参加曜日が決まっているこども）は、<b>その月の予定回数を超えた分だけが有料</b>です。固定曜日を欠席すると振替の権利になるので、
+    <b>有料回数 ＝ スポット参加の回数 − 欠席の回数</b>（マイナスにはしません）で数えます。参加曜日のないこども（スポット専用）は予定回数が0なので、来た回数がそのまま有料になります。
+    <br>自動の数え方が実態と違うときは、いちばん右の「有料回数を手で決める」に回数を入れてください（理由もいっしょに残してください）。<b>月をまたぐ振替</b>（先月休んだ分を今月来た、など）はここで調整します。空欄にすると自動の数え方に戻ります。</p>
+    <div class="pwform" style="align-items:flex-end">
+      <div><button class="btn" id="billPrev" style="padding:6px 12px;font-size:12.5px">◀ 前の月</button></div>
+      <label>対象の月<input type="month" id="billYm"></label>
+      <div><button class="btn" id="billNext" style="padding:6px 12px;font-size:12.5px">次の月 ▶</button></div>
+      <div><button class="btn" id="billThis" style="padding:6px 12px;font-size:12.5px">今月</button></div>
+      <div><label style="display:flex;align-items:center;gap:6px;white-space:nowrap"><input type="checkbox" id="billOnly">請求のある子だけ</label></div>
+      <div><button class="btn primary" id="billCsv">📊 この月をCSVで書き出し</button></div>
+    </div>
+    <p class="help" id="billHead"></p>
+    <div class="tblwrap"><table class="grid" id="billTable"></table></div>
+    <p class="help" id="billMsg" hidden></p>
+    <p class="help"><b>この表は、いま登録されているマスタと連絡をもとに数え直した結果です。</b>実際の出欠を記録したものではありません。
+    欠席やスポット参加の連絡を入れ忘れた日は参加扱いのままなので、<b>月が終わってから、連絡がすべて入っているのを確かめて書き出してください</b>。
+    先の日付の連絡も数に入ります。土日・休所日は数えません。</p>
+  </div>
+
+  <div class="card">
+    <h3>スポットの単価</h3>
+    <p class="help">1回あたりの<b>税込</b>金額です。値上げ・値下げがあったら<b>行を足して</b>ください。古い行は残しておけば、過去の月は当時の単価のまま計算できます。<b>適用開始日</b>が空の行は「いちばん最初から」の意味です。その月の1日に有効な行の単価を使います。<span class="editnote"><br><b>変更は画面下の「✅ 決定して反映」を押すまでほかのメンバーには共有されません。</b></span></p>
+    <div class="tblwrap"><table class="grid" id="feeTable"></table></div>
+    <div style="margin-top:8px"><button class="btn" id="addFee">＋ 単価を追加</button></div>
+  </div>
+</section>
+
 <!-- ============ 第一交通 ============ -->
 <section id="tab-taxi" hidden>
   <div class="card">
@@ -873,6 +906,7 @@ body.staging{padding-bottom:110px}
       <tr><td><b>こどもが学校で待つ時間はいつ知らせるの</b></td><td><b>20分以上</b>になったときだけ「注意」で出ます（例：「まいが32分、古堅で待ちます」）。下校時刻タブで設定した待機（既定15分）どおりの待ちは、承知のうえのことなので知らせません。<br>同じ立ち寄りに下校時刻のちがうこどもがいるときは、<b>いちばん長く待つ子で見ます</b>。自動の便でも手動の便でも同じ基準です。</td></tr>
       <tr><td><b>在館のメンバーに緊急で送迎に出てもらう</b></td><td>「送迎の調整」→「🔧 手動の便」の担当に、<b>在館の役割のメンバーも出てきます</b>（名前のうしろに「（在館）」と付きます）。自動の計算では今までどおり送迎の役割の人だけを使うので、ふだんの計画は変わりません。<br>車両・定員を入れていない人は<b>自家用車（3名）</b>として計算し、その旨を警告で出します。違う場合は「メンバー・車両」タブで車両と定員を入れてください。送迎に出ている間は拠点の見守りから外して数えます。</td></tr>
       <tr><td><b>この便はこの人に担当してほしい／自動の計算と違う組み方にしたい</b></td><td>「送迎の調整」→<b>「🔧 手動の便」</b>で、担当・巡回順・<b>乗せるこども</b>まで指定します。同じ学校を1便目と2便目で分けたいときは、手動の便を2つ作ってそれぞれにこどもを入れてください。時間的に無理があるときは警告が出ますが、<b>指定した形はそのまま残ります</b>（下校時刻に間に合わない場合は赤い「到着が遅い」）。</td></tr>
+      <tr><td><b>月末にスポット利用の請求をまとめたい</b></td><td><b>「💴 請求」タブ</b>（管理者のみ）。月を選ぶと、こどもごとに<b>予定回数・参加回数・欠席・スポット・有料回数・請求額</b>が出ます。定期プランの子は<b>その月の予定回数を超えた分だけが有料</b>で、固定曜日を欠席した分の振替は無料になります。先月休んだ分を今月来た（月をまたぐ振替）のように自動では分からないときは、「有料回数を手で決める」に回数と理由を入れてください。<b>月が終わって、欠席・スポットの連絡がすべて入ってから</b>CSVに書き出してください。単価は同じタブの下にある「スポットの単価」で設定します。</td></tr>
       <tr><td><b>「この連絡、だれがいつ入れたの？」を調べたい</b></td><td><b>「🕘 変更履歴」タブ</b>（管理者のみ）。<b>対象日</b>（変更された予定の日。終了を空にするとその1日だけ）、<b>こども</b>、<b>内容のことば</b>でしぼりこめます。条件を入れるとすべての記録から探します。</td></tr>
       <tr><td><b>歩いて迎えに行くこどもがいる（青少年センターなど）</b></td><td><b>「👧 こども」タブ →「🚶 徒歩お迎え」</b>に、出る時刻・戻る時刻（＝来所）・ふだん行く人・場所を登録します。登録すればその子が参加する日は<b>自動で</b>担当1名の時間が確保され、その時間だけ見守りの人数から外れます（送迎便の担当にも入りません）。車は使わず、こども人数には入ったままです。その日だけ変えるときは「当日調整」の「🚶 徒歩お迎え」で。</td></tr>
       <tr><td><b>見学・来客がある</b></td><td>「当日調整」→「来訪予定」に時間・用件・対応するメンバーを登録。対応中はそのメンバーが見守りから外れる前提で計算されます。</td></tr>
@@ -996,7 +1030,7 @@ let DAY_START=750, DAY_END=1155; // 通常は 12:30 - 19:15（長期休暇は開
 const PXM=2; // px per minute
 /* 画面の版。スマホで古い版が残っていないか確かめるための目印。
    中身を直したら必ず上げる（マニュアルタブの最後とヘッダーの🚐に出る） */
-const APP_VERSION="2026-12-01";
+const APP_VERSION="2026-12-23";
 const SET={preArrival:5, board:20, unload:5, preCheck:20, mergeGap:10, hiaceFrom:840, maxRide:80, rideSoft:40, rideWarn:60, minStaff:3, stayMax:40, waitWarn:20};
 // hiaceFrom=840（14:00）: ハイエースはふだん14:00まで自然学校にある。
 //   ただし使える日もあるので「使えない」と決めつけず、14:00より前はなるべく
@@ -1136,6 +1170,9 @@ function migrate(){
   state.parentNotes??=[];
   state.terms??=[];
   state.dayChanges??=[];
+  state.billAdj??=[];
+  // スポットの単価（税込）。値上げ・値下げがあったら行を足して記録する
+  (state.settings??={}).spotFees??=[{id:uid(),from:"",fee:3300,memo:""}];
   if(state._v<8){
     // Slack表記は個人情報のためソースには持たせない（メンバータブで設定）
     state.shareUrl??="https://k-three.github.io/yomicam-toranomaki/";
@@ -1347,7 +1384,7 @@ function cancelStage(){
 /* データは2層：
    - マスタ（こども・メンバー・下校時刻・移動時間・会場・特別下校時刻）… 編集は admin/所有者のみ
    - 日別データ（当日調整・担当固定・手動便・タイムライン編集・保護者連絡）… 閲覧メンバーも編集可 */
-const MASTER_KEYS=["settings","schools","dismissal","travel","travelMeasured","venues","staff","children","specialTimes","terms","dayChanges","shareUrl","requestFormUrl","_v"];
+const MASTER_KEYS=["settings","schools","dismissal","travel","travelMeasured","venues","staff","children","specialTimes","terms","dayChanges","billAdj","shareUrl","requestFormUrl","_v"];
 const DAY_KEYS=["days","parentNotes"];
 let dbNS=null, adopting=false;
 let mastersRev=0, daysRev=0, canMasters=false, canDays=false;
@@ -1451,6 +1488,8 @@ function applyFbUser(user){
   if(ht)ht.hidden=!canMasters; // 変更履歴の確認は管理者ページのみ
   const ct=document.getElementById("csvTab");
   if(ct)ct.hidden=!canMasters; // 書き出しも管理者のみ（名前が入るため）
+  const bt=document.getElementById("billTab");
+  if(bt)bt.hidden=!canMasters; // 請求も管理者のみ
   applyRoleUI();
   const chip=document.getElementById("syncChip");
   if(chip){chip.style.cursor="pointer";chip.title+="／クリックでログイン切替";chip.onclick=logout;}
@@ -1531,6 +1570,7 @@ async function initShared(){
     const w=document.getElementById("whoBtn"); if(w){w.hidden=false;setWho(whoAmI())}
     const h=document.getElementById("histTab"); if(h)h.hidden=!canMasters;
     const c2=document.getElementById("csvTab"); if(c2)c2.hidden=!canMasters;
+    const b2=document.getElementById("billTab"); if(b2)b2.hidden=!canMasters;
     applyRoleUI();
   }else{
     let r;
@@ -2793,11 +2833,11 @@ function applyRoleUI(){
 function lockMasterTables(){
   if(!mastersLocked()) return;
   {const w=document.getElementById("waitDef"); if(w)w.disabled=true}
-  ["kidsTable","staffTable","disTable","spTable","venueTable","travelTable","meetTable","termTable","dcTable","ctTable","walkTable"].forEach(id=>{
+  ["kidsTable","staffTable","disTable","spTable","venueTable","travelTable","meetTable","termTable","dcTable","ctTable","walkTable","feeTable","billTable"].forEach(id=>{
     const t=document.getElementById(id); if(!t)return;
     t.querySelectorAll("input,select,textarea,button").forEach(el=>{el.disabled=true});
   });
-  ["addKid","addStaff","addSp","addTerm","addDc","addWalk"].forEach(id=>{
+  ["addKid","addStaff","addSp","addTerm","addDc","addWalk","addFee"].forEach(id=>{
     const b=document.getElementById(id); if(b)b.disabled=true;
   });
 }
@@ -4464,7 +4504,7 @@ function renderTaxi(){
 function showTab(name){
   curTab=name;
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
-  ["plan","kids","times","staff","travel","taxi","algo","man","req","csv","hist"].forEach(t=>
+  ["plan","kids","times","staff","travel","taxi","algo","man","req","csv","hist","bill"].forEach(t=>
     document.getElementById("tab-"+t).hidden=(t!==name));
   if(name==="csv"){
     const el=document.getElementById("csvNoStart");
@@ -4475,6 +4515,7 @@ function showTab(name){
         :"全員入力ずみ";
     }
   }
+  if(name==="bill")renderBill();
   if(name==="req")renderRequests();
   if(name==="hist")renderHistory();
   if(name==="kids")renderKids();
@@ -4551,13 +4592,13 @@ function csvText(rows){
   // Excelで文字化けしないようにBOMを付け、改行はCRLFにする
   return "﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")+"\r\n";
 }
-function csvSave(name,rows){
+function csvSave(name,rows,msgId){
   const blob=new Blob([csvText(rows)],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
   a.href=url; a.download=name; document.body.appendChild(a); a.click();
   setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},0);
-  const m=document.getElementById("csvMsg");
+  const m=document.getElementById(msgId||"csvMsg");
   if(m){m.hidden=false;m.innerHTML=`<b>${esc(name)}</b> を書き出しました（見出しを除いて ${rows.length-1} 行）。`}
 }
 const csvRange=()=>{
@@ -4694,6 +4735,203 @@ function csvAttRows(f,t){
     go("csvDaily","日別の集計",csvDailyRows,true);
     go("csvAtt","日別×こども",csvAttRows,true);
   }
+})();
+
+/* ========== スポット利用の請求（月ごと）==========
+   数え方は「いまのマスタと連絡で計算し直した結果」。実際の出欠の記録ではない。
+   定期プラン（参加曜日が決まっているこども）は、その月の予定回数を超えた分だけが有料。
+   固定曜日を欠席すると振替の権利になるので
+       有料回数 ＝ max(0, スポット参加の回数 − 欠席の回数)
+   で数える。参加曜日のないこども（スポット専用）は予定回数が0なので、来た回数がそのまま有料。
+   月をまたぐ振替は自動では分からないので、月ごと・こどもごとの手入力（state.billAdj）で上書きできる。 */
+const ymOf=ds=>String(ds||"").slice(0,7);
+const ym2=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+function ymDates(ym){
+  const [y,m]=String(ym||"").split("-").map(Number);
+  if(!y||!m||m<1||m>12)return [];
+  const out=[], d=new Date(y,m-1,1);
+  while(d.getMonth()===m-1&&out.length<40){out.push(dstr(d));d.setDate(d.getDate()+1)}
+  return out;
+}
+function ymShift(ym,n){
+  const [y,m]=String(ym||"").split("-").map(Number);
+  if(!y||!m)return ym;
+  return ym2(new Date(y,m-1+n,1));
+}
+const ymLabel=ym=>{const[y,m]=String(ym||"").split("-");return y&&m?`${y}年${Number(m)}月`:"—"};
+const yen=n=>"¥"+Number(n||0).toLocaleString("ja-JP");
+/* その日に有効な単価。適用開始日が空の行は「いちばん最初から」 */
+function spotFeeAt(ds){
+  const list=(state.settings?.spotFees||[]).filter(f=>!f.from||f.from<=ds)
+    .sort((a,b)=>String(a.from||"").localeCompare(String(b.from||"")));
+  const v=Number(list.length?list[list.length-1].fee:NaN);
+  return Number.isFinite(v)&&v>=0?v:0;
+}
+const billAdjOf=(ym,cid)=>(state.billAdj||[]).find(x=>x.ym===ym&&x.childId===cid)||null;
+/* 1か月ぶんを数える。まとめて試算するので dayRO を立て、state.days に空の日を作らない */
+function billMonth(ym){
+  const prev=dayRO; dayRO=true;
+  const per=new Map();
+  const get=cid=>{
+    let e=per.get(cid);
+    if(!e){e={cid,c:state.children.find(x=>x.id===cid)||{id:cid,name:"（不明）"},
+      planned:0,attended:0,spot:0,missed:0};per.set(cid,e)}
+    return e;
+  };
+  let openDays=0;
+  try{
+    for(const ds of ymDates(ym)){
+      const pl=planDay(ds);
+      if(pl.weekend||pl.closed) continue;
+      openDays++;
+      const came=new Set();
+      for(const a of pl.attendees){
+        came.add(a.id);
+        const e=get(a.id); e.attended++; if(a.spot)e.spot++;
+      }
+      for(const c of state.children){
+        if(!fixedOn(c,ds,pl.dow))continue;
+        const e=get(c.id); e.planned++;
+        if(!came.has(c.id))e.missed++;   // 固定曜日なのに来なかった＝振替の権利
+      }
+    }
+  }finally{dayRO=prev}
+  const fee=spotFeeAt(ym+"-01");
+  const rows=[...per.values()].filter(e=>e.planned||e.attended)
+    .map(e=>{
+      const auto=Math.max(0,e.spot-e.missed);
+      const adj=billAdjOf(ym,e.cid);
+      const hand=!!adj&&adj.count!==""&&adj.count!=null&&Number.isFinite(Number(adj.count));
+      const billable=hand?Math.max(0,Math.round(Number(adj.count))):auto;
+      return {...e,auto,billable,hand,memo:adj?.memo||"",fee,amount:billable*fee};
+    })
+    .sort((a,b)=>String(a.c.kana||a.c.name||"").localeCompare(String(b.c.kana||b.c.name||""),"ja"));
+  return {ym,openDays,fee,rows,
+    count:rows.reduce((t,r)=>t+r.billable,0),
+    total:rows.reduce((t,r)=>t+r.amount,0)};
+}
+let billYm="";
+function renderBill(){
+  const t=document.getElementById("billTable"); if(!t)return;
+  const inp=document.getElementById("billYm");
+  if(!billYm) billYm=ymOf(todayStr());
+  if(inp&&inp.value!==billYm) inp.value=billYm;
+  const r=billMonth(billYm);
+  const head=document.getElementById("billHead");
+  if(head) head.innerHTML=`<b>${esc(ymLabel(r.ym))}</b>　開所日 ${r.openDays}日　／　スポットの単価 <b>${yen(r.fee)}</b>（税込）${
+    r.fee?"":'　<b style="color:var(--alert)">単価が未設定です。下の「スポットの単価」で入れてください</b>'}`;
+  const only=!!document.getElementById("billOnly")?.checked;
+  const list=only?r.rows.filter(x=>x.billable||x.spot||x.hand):r.rows;
+  const nm=c=>esc(c.kana||c.name||"（名前なし）");
+  const num=(v,strong)=>`<td style="text-align:right">${strong?`<b>${v}</b>`:v}</td>`;
+  t.innerHTML=`<thead><tr><th>こども</th><th>プラン</th><th>予定回数</th><th>参加回数</th><th>欠席</th>
+    <th>スポット</th><th>振替（無料）</th><th>有料回数</th><th>請求額</th>
+    <th>有料回数を手で決める</th><th>理由</th></tr></thead><tbody>${
+    list.map(x=>{
+      const days=daysOf(x.c,r.ym+"-01");
+      const plan=days.length?`週${days.length}（${daysTxt(days)}）`:"スポットのみ";
+      const furi=Math.max(0,x.spot-x.billable);
+      return `<tr data-bid="${esc(x.cid)}"${x.hand?' style="background:var(--kids-soft)"':''}>
+        <td><b>${nm(x.c)}</b><small style="color:var(--muted)">${esc(schoolOf(x.c.school)?.short||"")}${esc(String(x.c.grade??""))}年</small></td>
+        <td>${esc(plan)}</td>
+        ${num(x.planned)}${num(x.attended)}${num(x.missed)}${num(x.spot)}${num(furi)}
+        ${num(x.billable,true)}${num(yen(x.amount),true)}
+        <td><input type="number" min="0" step="1" style="width:5em" value="${x.hand?esc(String(x.billable)):""}"
+          placeholder="自動 ${x.auto}" data-bcount></td>
+        <td><input type="text" style="width:12em" value="${esc(x.memo)}" placeholder="例：11月の欠席分の振替" data-bmemo></td>
+      </tr>`}).join("")
+    ||'<tr><td colspan="11" style="color:var(--muted)">'+(only?"請求のあるこどもはいません":"この月に参加したこどもがいません")+'</td></tr>'}</tbody>
+    <tfoot><tr><th colspan="7" style="text-align:right">合計</th>
+      <th style="text-align:right">${r.count}回</th>
+      <th style="text-align:right">${yen(r.total)}</th><th colspan="2"></th></tr></tfoot>`;
+  t.querySelectorAll("tr[data-bid]").forEach(tr=>{
+    const cid=tr.dataset.bid;
+    const c=state.children.find(x=>x.id===cid);
+    const who=c?.kana||c?.name||cid;
+    const save=(f,v)=>{
+      let a=billAdjOf(billYm,cid);
+      if(!a){a={id:uid(),ym:billYm,childId:cid,count:"",memo:""};(state.billAdj??=[]).push(a)}
+      a[f]=v;
+      if((a.count===""||a.count==null)&&!a.memo)
+        state.billAdj=state.billAdj.filter(x=>x!==a);
+    };
+    const el=tr.querySelector("[data-bcount]");
+    el.onchange=()=>{
+      const v=el.value===""?"":String(Math.max(0,Math.round(Number(el.value)||0)));
+      save("count",v);
+      stage("請求",`${who}：${ymLabel(billYm)}の有料回数を${v===""?"自動に戻す":`手で${v}回に決める`}`,null,cid);
+      renderBill();
+    };
+    const me=tr.querySelector("[data-bmemo]");
+    me.onchange=()=>{
+      save("memo",me.value.trim());
+      stage("請求",`${who}：${ymLabel(billYm)}の理由を「${me.value.trim()||"（空）"}」に変更`,null,cid);
+    };
+  });
+  renderFees();
+  lockMasterTables();
+}
+function renderFees(){
+  const t=document.getElementById("feeTable"); if(!t)return;
+  const sorted=[...(state.settings?.spotFees||[])].sort((a,b)=>String(a.from||"").localeCompare(String(b.from||"")));
+  t.innerHTML=`<thead><tr><th>適用開始日</th><th>税込単価（1回）</th><th>メモ</th><th></th></tr></thead><tbody>${
+    sorted.map(f=>`<tr data-fid="${esc(f.id)}">
+      <td><input type="date" value="${esc(f.from||"")}" data-ff="from"></td>
+      <td><input type="number" min="0" step="1" style="width:7em" value="${esc(String(f.fee??""))}" data-ff="fee"> 円</td>
+      <td><input type="text" style="width:14em" value="${esc(f.memo||"")}" placeholder="例：2027年度から改定" data-ff="memo"></td>
+      <td><button class="del" data-fdel>✕</button></td></tr>`).join("")
+    ||'<tr><td colspan="4" style="color:var(--muted)">単価が未設定です</td></tr>'}</tbody>`;
+  t.querySelectorAll("tr[data-fid]").forEach(tr=>{
+    const f=(state.settings?.spotFees||[]).find(x=>x.id===tr.dataset.fid); if(!f)return;
+    const L={from:"適用開始日",fee:"単価",memo:"メモ"};
+    tr.querySelectorAll("[data-ff]").forEach(el=>el.onchange=()=>{
+      f[el.dataset.ff]=el.dataset.ff==="fee"?Math.max(0,Math.round(Number(el.value)||0)):el.value;
+      stage("請求",`スポットの単価：${L[el.dataset.ff]}を「${el.dataset.ff==="fee"?yen(f.fee):(el.value||"（空）")}」に変更`);
+      renderBill();
+    });
+    tr.querySelector("[data-fdel]").onclick=()=>{
+      if(!confirm(`この単価の行（${f.from||"最初から"}・${yen(f.fee)}）を消しますか？`))return;
+      state.settings.spotFees=(state.settings.spotFees||[]).filter(x=>x.id!==f.id);
+      stage("請求",`スポットの単価：${f.from||"最初から"}・${yen(f.fee)} の行を削除`);
+      renderBill();
+    };
+  });
+}
+function billCsvRows(ym){
+  const r=billMonth(ym);
+  const rows=[["月","こどもID","名前","よびな","学校","学年","プラン","予定回数","参加回数",
+    "欠席","スポット","振替（無料）","有料回数","自動の有料回数","手入力","理由","単価（税込）","請求額"]];
+  for(const x of r.rows){
+    const days=daysOf(x.c,ym+"-01");
+    rows.push([ymLabel(ym),x.cid,x.c.name||"",x.c.kana||"",schoolOf(x.c.school)?.name||"",x.c.grade??"",
+      days.length?`週${days.length}（${daysTxt(days)}）`:"スポットのみ",
+      x.planned,x.attended,x.missed,x.spot,Math.max(0,x.spot-x.billable),
+      x.billable,x.auto,x.hand?"はい":"いいえ",x.memo,r.fee,x.amount]);
+  }
+  rows.push([ymLabel(ym),"","合計","","","","","","","","","",r.count,"","","",r.fee,r.total]);
+  return rows;
+}
+(function(){
+  const inp=document.getElementById("billYm"); if(!inp)return;
+  const go=ym=>{billYm=ym;inp.value=ym;renderBill()};
+  inp.onchange=()=>go(inp.value||ymOf(todayStr()));
+  document.getElementById("billPrev").onclick=()=>go(ymShift(billYm||ymOf(todayStr()),-1));
+  document.getElementById("billNext").onclick=()=>go(ymShift(billYm||ymOf(todayStr()),1));
+  document.getElementById("billThis").onclick=()=>go(ymOf(todayStr()));
+  document.getElementById("billOnly").onchange=()=>renderBill();
+  document.getElementById("addFee").onclick=()=>{
+    const f={id:uid(),from:todayStr(),fee:spotFeeAt(todayStr())||0,memo:""};
+    ((state.settings??={}).spotFees??=[]).push(f);
+    stage("請求",`スポットの単価：${f.from}からの行を追加`);
+    renderBill();
+    const el=document.querySelector(`#feeTable tr[data-fid="${f.id}"] [data-ff="fee"]`);
+    if(el){el.focus({preventScroll:true});el.closest("tr").scrollIntoView({block:"center",behavior:"smooth"})}
+  };
+  document.getElementById("billCsv").onclick=()=>{
+    const ym=billYm||ymOf(todayStr());
+    try{ csvSave(`虎の巻_スポット請求_${ym.replace("-","")}.csv`, billCsvRows(ym), "billMsg") }
+    catch(e){ console.error(e); alert("書き出せませんでした：\n"+(e&&e.message||e)) }
+  };
 })();
 
 /* ---- メンバー予定表の操作 ---- */
