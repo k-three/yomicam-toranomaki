@@ -357,6 +357,12 @@ body.mro #venueTable input,body.mro #travelTable input,body.mro #travelTable lab
 #ctTable input[type=time].ctset{border-color:var(--accent);font-weight:700}
 .ctstd{font-size:10px;color:var(--muted);margin-top:1px}
 .ctwarn{color:var(--warn);font-weight:700;font-size:12.5px;margin:0 0 8px}
+/* プラン（定期／スポット）の選択 */
+.planchk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+  color:var(--muted);white-space:nowrap;margin-right:8px}
+.planchk input{margin:0}
+.planchk.on{color:var(--ink)}
+.daycheck.off{opacity:.4}
 /* 参加曜日の変更（開始日つき）の注記 */
 .dcnote{font-size:10.5px;font-weight:700;margin-top:3px;line-height:1.4}
 .dcnote.on{color:var(--accent)}
@@ -504,7 +510,7 @@ body.staging{padding-bottom:110px}
 <section id="tab-kids" hidden>
   <div class="card">
     <h2>こどもマスタ</h2>
-    <p class="help">出典：<b>利用申込書兼同意書（確定情報）</b>。曜日固定の参加曜日にチェック。<b>利用開始日</b>を入れると、その日から虎の巻に出ます（空欄なら最初から）。先に登録しておけば開始日に何かする必要はありません。スポット参加・欠席・個別の下校時刻変更（保護者連絡）は「虎の巻」タブの当日調整で行います。📷撮影不可＝写真・動画の掲載を希望しない児童（虎の巻に自動表示）。🚫送迎不要＝保護者が送迎する児童（OCSIなど。送迎便の計算から除外され、参加人数には含まれます）。<b>拠点のすぐ近く（青少年センターなど）にいて歩いて迎えに行く子は、下の「🚶 徒歩お迎え」に登録してください。</b></p>
+    <p class="help">出典：<b>利用申込書兼同意書（確定情報）</b>。<b>定期プラン</b>の子は参加曜日にチェック、<b>スポット利用</b>の子は「スポット利用」にチェック（参加曜日は選べなくなります）。どちらも入っていない行は<b>プラン未設定</b>として色がつきます（請求はスポット利用として数えます）。<b>利用開始日</b>を入れると、その日から虎の巻に出ます（空欄なら最初から）。先に登録しておけば開始日に何かする必要はありません。スポット参加・欠席・個別の下校時刻変更（保護者連絡）は「虎の巻」タブの当日調整で行います。📷撮影不可＝写真・動画の掲載を希望しない児童（虎の巻に自動表示）。🚫送迎不要＝保護者が送迎する児童（OCSIなど。送迎便の計算から除外され、参加人数には含まれます）。<b>拠点のすぐ近く（青少年センターなど）にいて歩いて迎えに行く子は、下の「🚶 徒歩お迎え」に登録してください。</b></p>
     <p class="mroNote">🔒 この設定の編集は管理者のみです。変更が必要なときは「📮 要望」タブから連絡してください。</p>
     <div class="tblwrap"><table class="grid" id="kidsTable"></table></div>
     <button class="btn" id="addKid" style="margin-top:10px">＋ こどもを追加</button>
@@ -524,7 +530,7 @@ body.staging{padding-bottom:110px}
   </div>
   <div class="card">
     <h2>参加曜日の変更（開始日つき）</h2>
-    <p class="help">利用契約の変更で<b>ある日から参加曜日が変わる</b>ときは、ここに「開始日」と「変更後の曜日」を登録します。開始日を過ぎると計画に自動で反映されるので、当日に直す必要はありません。<br>開始日より前は今までの曜日のまま。同じこどもに複数回の変更を登録した場合は、その日に有効な（いちばん新しい）ものが使われます。1日だけの振替は「保護者連絡」の欠席／スポット参加で対応してください。</p>
+    <p class="help">利用契約の変更で<b>ある日から参加曜日が変わる</b>ときは、ここに「開始日」と「変更後の曜日」を登録します。定期プラン⇄スポット利用の切り替えもここで登録できます（「スポット利用」にチェック）。開始日を過ぎると計画に自動で反映されるので、当日に直す必要はありません。<br>開始日より前は今までの曜日のまま。同じこどもに複数回の変更を登録した場合は、その日に有効な（いちばん新しい）ものが使われます。1日だけの振替は「保護者連絡」の欠席／スポット参加で対応してください。</p>
     <p class="mroNote">🔒 この設定の編集は管理者のみです。変更が必要なときは「📮 要望」タブから連絡してください。</p>
     <div class="tblwrap"><table class="grid" id="dcTable"></table></div>
     <button class="btn addrow" id="addDc" style="margin-top:10px">＋ 変更を追加</button>
@@ -785,7 +791,7 @@ body.staging{padding-bottom:110px}
     <p class="help">その月に<b>何回スポットで来たか</b>を数えて、請求額を出します。<b style="color:var(--alert)">こどもの名前が入ります。</b>置き場所と共有先にご注意ください。
     <br><b>数え方。</b>定期プラン（参加曜日が決まっているこども）は、<b>その月の予定回数を超えた分だけが有料</b>です。固定曜日を欠席すると振替の権利になるので、
     <b>有料回数 ＝ スポット参加の回数 − 欠席の回数</b>（マイナスにはしません）で数えます。
-    <br><b>参加曜日のないこども（スポット専用）</b>は、<b>月に決まった回数までは無料</b>で、それを超えた分が有料です（いまは<b id="billFreeTxt">月1回まで無料</b>。下の「スポットの単価」で変えられます）。
+    <br><b>スポット利用のこども</b>（「👧 こども」タブで「スポット利用」にチェックのある子）は、<b>月に決まった回数までは無料</b>で、それを超えた分が有料です（いまは<b id="billFreeTxt">月1回まで無料</b>。下の「スポットの単価」で変えられます）。
     <br>自動の数え方が実態と違うときは、いちばん右の「有料回数を手で決める」に回数を入れてください（理由もいっしょに残してください）。<b>月をまたぐ振替</b>（先月休んだ分を今月来た、など）はここで調整します。空欄にすると自動の数え方に戻ります。</p>
     <div class="pwform" style="align-items:flex-end">
       <div><button class="btn" id="billPrev" style="padding:6px 12px;font-size:12.5px">◀ 前の月</button></div>
@@ -912,7 +918,7 @@ body.staging{padding-bottom:110px}
       <tr><td><b>こどもが学校で待つ時間はいつ知らせるの</b></td><td><b>20分以上</b>になったときだけ「注意」で出ます（例：「まいが32分、古堅で待ちます」）。下校時刻タブで設定した待機（既定15分）どおりの待ちは、承知のうえのことなので知らせません。<br>同じ立ち寄りに下校時刻のちがうこどもがいるときは、<b>いちばん長く待つ子で見ます</b>。自動の便でも手動の便でも同じ基準です。</td></tr>
       <tr><td><b>在館のメンバーに緊急で送迎に出てもらう</b></td><td>「送迎の調整」→「🔧 手動の便」の担当に、<b>在館の役割のメンバーも出てきます</b>（名前のうしろに「（在館）」と付きます）。自動の計算では今までどおり送迎の役割の人だけを使うので、ふだんの計画は変わりません。<br>車両・定員を入れていない人は<b>自家用車（3名）</b>として計算し、その旨を警告で出します。違う場合は「メンバー・車両」タブで車両と定員を入れてください。送迎に出ている間は拠点の見守りから外して数えます。</td></tr>
       <tr><td><b>この便はこの人に担当してほしい／自動の計算と違う組み方にしたい</b></td><td>「送迎の調整」→<b>「🔧 手動の便」</b>で、担当・巡回順・<b>乗せるこども</b>まで指定します。同じ学校を1便目と2便目で分けたいときは、手動の便を2つ作ってそれぞれにこどもを入れてください。時間的に無理があるときは警告が出ますが、<b>指定した形はそのまま残ります</b>（下校時刻に間に合わない場合は赤い「到着が遅い」）。</td></tr>
-      <tr><td><b>月末にスポット利用の請求をまとめたい</b></td><td><b>「💴 請求」タブ</b>（管理者のみ）。月を選ぶと、こどもごとに<b>予定回数・参加回数・欠席・スポット・有料回数・請求額</b>が出ます。定期プランの子は<b>その月の予定回数を超えた分だけが有料</b>で、固定曜日を欠席した分の振替は無料になります。スポット専用の子は<b>月に決まった回数まで無料</b>（いまは月1回）で、超えた分が有料です。先月休んだ分を今月来た（月をまたぐ振替）のように自動では分からないときは、「有料回数を手で決める」に回数と理由を入れてください。<b>月が終わって、欠席・スポットの連絡がすべて入ってから</b>CSVに書き出してください。単価は同じタブの下にある「スポットの単価」で設定します。</td></tr>
+      <tr><td><b>月末にスポット利用の請求をまとめたい</b></td><td><b>「💴 請求」タブ</b>（管理者のみ）。月を選ぶと、こどもごとに<b>予定回数・参加回数・欠席・スポット・有料回数・請求額</b>が出ます。定期プランの子は<b>その月の予定回数を超えた分だけが有料</b>で、固定曜日を欠席した分の振替は無料になります。スポット利用の子（こどもタブで「スポット利用」にチェックのある子）は<b>月に決まった回数まで無料</b>（いまは月1回）で、超えた分が有料です。先月休んだ分を今月来た（月をまたぐ振替）のように自動では分からないときは、「有料回数を手で決める」に回数と理由を入れてください。<b>月が終わって、欠席・スポットの連絡がすべて入ってから</b>CSVに書き出してください。単価は同じタブの下にある「スポットの単価」で設定します。</td></tr>
       <tr><td><b>「この連絡、だれがいつ入れたの？」を調べたい</b></td><td><b>「🕘 変更履歴」タブ</b>（管理者のみ）。<b>対象日</b>（変更された予定の日。終了を空にするとその1日だけ）、<b>こども</b>、<b>内容のことば</b>でしぼりこめます。条件を入れるとすべての記録から探します。</td></tr>
       <tr><td><b>歩いて迎えに行くこどもがいる（青少年センターなど）</b></td><td><b>「👧 こども」タブ →「🚶 徒歩お迎え」</b>に、出る時刻・戻る時刻（＝来所）・ふだん行く人・場所を登録します。登録すればその子が参加する日は<b>自動で</b>担当1名の時間が確保され、その時間だけ見守りの人数から外れます（送迎便の担当にも入りません）。車は使わず、こども人数には入ったままです。その日だけ変えるときは「当日調整」の「🚶 徒歩お迎え」で。</td></tr>
       <tr><td><b>見学・来客がある</b></td><td>「当日調整」→「来訪予定」に時間・用件・対応するメンバーを登録。対応中はそのメンバーが見守りから外れる前提で計算されます。</td></tr>
@@ -1234,6 +1240,14 @@ function migrate(){
        時刻は持たせない（時刻を変えるときは種別「下校時刻変更」を使う） */
     (state.parentNotes||[]).forEach(n=>{ if(n.kind==="normal"){ n.noRide=true; n.time=""; } });
     state._v=11;
+  }
+  if(state._v<12){
+    /* プラン（定期プラン／スポット利用）をはっきり持つ。いままでは
+       「参加曜日が空＝スポット利用」という暗黙の了解だったので、それを書き写す。
+       これ以降、参加曜日もチェックもない行は「未設定」として印が出る */
+    (state.children||[]).forEach(c=>{ if(!(c.days||[]).length) c.spotPlan=true });
+    (state.dayChanges||[]).forEach(x=>{ if(!(x.days||[]).length) x.spot=true });
+    state._v=12;
   }
   save();
   pnResort(); spResort();   // 読み込んだ保護者連絡・特別下校時刻は日付順に並べておく
@@ -1846,8 +1860,20 @@ function daysChangeAt(cid,ds){
 }
 function daysOf(c,ds){
   const ch=daysChangeAt(c.id,ds||todayStr());
-  return ch?(ch.days||[]):(c.days||[]);
+  if(ch) return ch.spot?[]:(ch.days||[]);
+  return c.spotPlan?[]:(c.days||[]);
 }
+/* その日のプラン。"fixed"＝定期プラン（参加曜日あり）、"spot"＝スポット利用、
+   "unset"＝どちらも決まっていない（新しく足したまま記入が終わっていない行）。
+   未設定はスポットとして数えるが、請求とこどもタブで印を出して気づけるようにする。 */
+function planOf(c,ds){
+  const ch=daysChangeAt(c.id,ds||todayStr());
+  const spot=ch?!!ch.spot:!!c.spotPlan;
+  const days=ch?(ch.days||[]):(c.days||[]);
+  return spot?"spot":days.length?"fixed":"unset";
+}
+/* 参加曜日の変更を1行で表す */
+const dcText=x=>x?(x.spot?"スポット利用":((x.days||[]).slice().sort().map(d=>DOWS[d]).join("")||"なし")):"";
 /* そのこどもの「これから始まる変更」（こどもマスタに注記を出すため） */
 const futureChanges=cid=>(state.dayChanges||[]).filter(x=>x.childId===cid&&x.from&&x.from>todayStr())
   .sort((a,b)=>a.from.localeCompare(b.from));
@@ -2075,7 +2101,7 @@ function planDay(ds,over){
   }).filter(Boolean);
   for(const x of (state.dayChanges||[]).filter(x=>x.from===ds&&x.childId))
     warnings.push({lv:"warn",tag:"参加曜日",text:`きょうから ${childName(x.childId)} の参加曜日が ${
-      (x.days||[]).slice().sort().map(d=>DOWS[d]).join("")||"なし"} に変わります${x.memo?`（${x.memo}）`:""}`});
+      dcText(x)} に変わります${x.memo?`（${x.memo}）`:""}`});
   if(noteTxt.length) warnings.push({lv:"info",tag:"保護者連絡",text:noteTxt.join("、")});
   if((day.notes||"").trim()) warnings.push({lv:"info",tag:"連絡",text:day.notes.trim().replace(/\n+/g," ／ ")});
   {
@@ -3663,9 +3689,9 @@ function renderLegend(){
 }
 
 /* ========== マスタ編集 ========== */
-function dayChecks(days,cb){
-  return `<span class="daycheck">${[1,2,3,4,5].map(d=>
-    `<label><input type="checkbox" data-d="${d}" ${days.includes(d)?"checked":""}><span>${DOWS[d]}</span></label>`).join("")}</span>`;
+function dayChecks(days,off){
+  return `<span class="daycheck${off?" off":""}">${[1,2,3,4,5].map(d=>
+    `<label><input type="checkbox" data-d="${d}" ${days.includes(d)?"checked":""} ${off?"disabled":""}><span>${DOWS[d]}</span></label>`).join("")}</span>`;
 }
 function renderKids(){
   const t=document.getElementById("kidsTable");
@@ -3697,15 +3723,21 @@ function renderKids(){
       })()}</td>
       <td><input type="date" value="${esc(c.startFrom||"")}" data-f="startFrom" title="この日から虎の巻に出ます。空欄なら最初から">${
         c.startFrom&&c.startFrom>today0?`<div class="dcnote next">📅 ${esc(c.startFrom)}から利用開始</div>`:""}</td>
-      <td>${(()=>{
+      <td style="${planOf(c,today0)==="unset"?"background:var(--warn-soft)":""}">${(()=>{
         const now=daysChangeAt(c.id,todayStr());
         const fut=futureChanges(c.id);
         const note=[];
-        if(now)note.push(`<div class="dcnote on">⏩ ${esc(now.from)}〜 ${(now.days||[]).slice().sort().map(d=>DOWS[d]).join("")||"なし"} に変更済み（下の表で管理）</div>`);
-        if(fut.length)note.push(`<div class="dcnote next">📅 ${esc(fut[0].from)}〜 ${(fut[0].days||[]).slice().sort().map(d=>DOWS[d]).join("")||"なし"} に変更予定</div>`);
+        if(now)note.push(`<div class="dcnote on">⏩ ${esc(now.from)}〜 ${esc(dcText(now))} に変更済み（下の表で管理）</div>`);
+        if(fut.length)note.push(`<div class="dcnote next">📅 ${esc(fut[0].from)}〜 ${esc(dcText(fut[0]))} に変更予定</div>`);
+        const pl=planOf(c,today0);
+        if(pl==="unset")note.unshift('<div class="dcnote next" style="color:var(--alert)">⚠ プランが未設定です。参加曜日を選ぶか「スポット利用」にチェックを入れてください</div>');
+        const spotNow=now?!!now.spot:!!c.spotPlan;
+        const chk=`<label class="planchk${spotNow?" on":""}" title="決まった参加曜日がなく、来る日ごとに連絡をもらうこども"><input type="checkbox" data-spot ${spotNow?"checked":""}>スポット利用</label>`;
         return (now
-          ? `<span class="daycheck locked">${[1,2,3,4,5].map(d=>`<label${(now.days||[]).includes(d)?' class="on"':''}><span>${DOWS[d]}</span></label>`).join("")}</span>`
-          : dayChecks(c.days))+note.join("");
+          ? chk.replace("<input","<input disabled")
+            +(now.spot ? ""
+              : `<span class="daycheck locked">${[1,2,3,4,5].map(d=>`<label${(now.days||[]).includes(d)?' class="on"':''}><span>${DOWS[d]}</span></label>`).join("")}</span>`)
+          : chk+dayChecks(c.days,!!c.spotPlan))+note.join("");
       })()}</td>
       <td style="text-align:center"><input type="checkbox" data-np ${c.noPhoto?"checked":""}></td>
       <td style="text-align:center"><input type="checkbox" data-st ${c.selfTransport?"checked":""}></td>
@@ -3724,8 +3756,15 @@ function renderKids(){
     tr.querySelectorAll("[data-d]").forEach(el=>el.onchange=()=>{
       const d=Number(el.dataset.d);c.days=el.checked?[...c.days,d]:c.days.filter(x=>x!==d);
       stage("こどもマスタ",`${c.kana||c.name}：参加曜日から${DOWS[d]}を${el.checked?"追加":"削除"}（現在 ${c.days.slice().sort().map(x=>DOWS[x]).join("")}）`,null,c.id);
-      renderPlan();
+      renderKids();renderPlan();
     });
+    {const el=tr.querySelector("[data-spot]");
+     if(el)el.onchange=()=>{
+       c.spotPlan=el.checked;
+       if(el.checked)c.days=[];   // スポット利用の子に参加曜日は持たせない
+       stage("こどもマスタ",`${c.kana||c.name}：${el.checked?"スポット利用にする（参加曜日をなしに）":"スポット利用をやめる（参加曜日を選ぶ）"}`,null,c.id);
+       renderKids();renderPlan();
+     };}
     tr.querySelector("[data-np]").onchange=e=>{c.noPhoto=e.target.checked;
       stage("こどもマスタ",`${c.kana||c.name}：撮影不可を${e.target.checked?"ON":"OFF"}`,null,c.id);renderPlan()};
     tr.querySelector("[data-st]").onchange=e=>{c.selfTransport=e.target.checked;
@@ -3805,7 +3844,7 @@ function renderDayChanges(){
       <td><input type="date" value="${esc(x.from||"")}" data-f="from" ${x.from?"":'style="border-color:var(--warn)"'}></td>
       <td><select data-f="childId" ${x.childId?"":'style="border-color:var(--warn)"'}><option value="">こどもを選択…</option>${
         state.children.map(c=>`<option value="${c.id}" ${c.id===x.childId?"selected":""}>${esc(c.name)}</option>`).join("")}</select></td>
-      <td><span class="daycheck">${[1,2,3,4,5].map(d=>`<label><input type="checkbox" data-dcd="${d}" ${(x.days||[]).includes(d)?"checked":""}><span>${DOWS[d]}</span></label>`).join("")}</span></td>
+      <td><label class="planchk${x.spot?" on":""}"><input type="checkbox" data-dcspot ${x.spot?"checked":""}>スポット利用</label><span class="daycheck${x.spot?" off":""}">${[1,2,3,4,5].map(d=>`<label><input type="checkbox" data-dcd="${d}" ${(x.days||[]).includes(d)?"checked":""} ${x.spot?"disabled":""}><span>${DOWS[d]}</span></label>`).join("")}</span></td>
       <td>${st}</td>
       <td><input type="text" value="${esc(x.memo||"")}" data-f="memo" style="width:11em" placeholder="例：週5→週3に変更"></td>
       <td><button class="del" data-del>✕</button></td></tr>`}).join("")
@@ -3813,17 +3852,24 @@ function renderDayChanges(){
   const nm=id=>childName(id);
   t.querySelectorAll("tr[data-id]").forEach(tr=>{
     const x=state.dayChanges.find(v=>v.id===tr.dataset.id); if(!x)return;
-    const label=()=>`${x.from||"（開始日なし）"}〜 ${nm(x.childId)}：${(x.days||[]).slice().sort().map(d=>DOWS[d]).join("")||"なし"}`;
+    const label=()=>`${x.from||"（開始日なし）"}〜 ${nm(x.childId)}：${dcText(x)}`;
     tr.querySelectorAll("[data-f]").forEach(el=>el.onchange=()=>{
       x[el.dataset.f]=el.value;
       stage("参加曜日の変更",`${label()} を編集`,x.from,x.childId);
       renderKids();renderPlan();
     });
+    {const el=tr.querySelector("[data-dcspot]");
+     if(el)el.onchange=()=>{
+       x.spot=el.checked;
+       if(el.checked)x.days=[];
+       stage("参加曜日の変更",`${label()} に変更`,x.from,x.childId);
+       renderDayChanges();renderKids();renderPlan();
+     };}
     tr.querySelectorAll("[data-dcd]").forEach(el=>el.onchange=()=>{
       const d=Number(el.dataset.dcd); x.days??=[];
       x.days=el.checked?[...x.days,d].sort((a,b)=>a-b):x.days.filter(v=>v!==d);
       stage("参加曜日の変更",`${label()} に変更`,x.from,x.childId);
-      renderKids();renderPlan();
+      renderDayChanges();renderKids();renderPlan();
     });
     tr.querySelector("[data-del]").onclick=()=>{
       if(!confirm(`${label()} の登録を削除しますか？\n削除すると、この変更はなかったことになります。`))return;
@@ -4824,15 +4870,17 @@ function billMonth(ym){
          スポット専用は月の無料回数を超えた分。
          どちらかは、その月の開所日に固定曜日が1つでも登録されていたかで決める
          （月のとちゅうで契約が変わった子は、定期プランとして扱う）。 */
-      const spotOnly=!openList.some(ds=>daysOf(e.c,ds).length>0);
+      const spotOnly=!openList.some(ds=>planOf(e.c,ds)==="fixed");
+      const unset=spotOnly&&openList.some(ds=>planOf(e.c,ds)==="unset");
       const auto=spotOnly?Math.max(0,e.spot-free):Math.max(0,e.spot-e.missed);
       const adj=billAdjOf(ym,e.cid);
       const hand=!!adj&&adj.count!==""&&adj.count!=null&&Number.isFinite(Number(adj.count));
       const billable=hand?Math.max(0,Math.round(Number(adj.count))):auto;
-      return {...e,auto,billable,hand,spotOnly,memo:adj?.memo||"",fee,amount:billable*fee};
+      return {...e,auto,billable,hand,spotOnly,unset,memo:adj?.memo||"",fee,amount:billable*fee};
     })
     .sort((a,b)=>String(a.c.kana||a.c.name||"").localeCompare(String(b.c.kana||b.c.name||""),"ja"));
   return {ym,openDays,fee,free,rows,
+    unset:rows.filter(r=>r.unset).map(r=>r.c.kana||r.c.name),
     count:rows.reduce((t,r)=>t+r.billable,0),
     total:rows.reduce((t,r)=>t+r.amount,0)};
 }
@@ -4846,8 +4894,9 @@ function renderBill(){
   const head=document.getElementById("billHead");
   const ft=document.getElementById("billFreeTxt");
   if(ft) ft.textContent=r.free?`月${r.free}回まで無料`:"無料の回数なし";
-  if(head) head.innerHTML=`<b>${esc(ymLabel(r.ym))}</b>　開所日 ${r.openDays}日　／　スポットの単価 <b>${yen(r.fee)}</b>（税込）　／　スポット専用は<b>月${r.free}回まで無料</b>${
-    r.fee?"":'　<b style="color:var(--alert)">単価が未設定です。下の「スポットの単価」で入れてください</b>'}`;
+  if(head) head.innerHTML=`<b>${esc(ymLabel(r.ym))}</b>　開所日 ${r.openDays}日　／　スポットの単価 <b>${yen(r.fee)}</b>（税込）　／　スポット利用は<b>月${r.free}回まで無料</b>${
+    r.fee?"":'　<b style="color:var(--alert)">単価が未設定です。下の「スポットの単価」で入れてください</b>'}${
+    r.unset.length?`<br><b style="color:var(--alert)">⚠ プランが未設定のこどもがいます（${esc(r.unset.join("・"))}）。「👧 こども」タブで参加曜日を選ぶか「スポット利用」にチェックを入れてください。いまはスポット利用として数えています</b>`:""}`;
   const only=!!document.getElementById("billOnly")?.checked;
   const list=only?r.rows.filter(x=>x.billable||x.spot||x.hand):r.rows;
   const nm=c=>esc(c.kana||c.name||"（名前なし）");
@@ -4857,11 +4906,12 @@ function renderBill(){
     <th>有料回数を手で決める</th><th>理由</th></tr></thead><tbody>${
     list.map(x=>{
       const days=daysOf(x.c,r.ym+"-01");
-      const plan=x.spotOnly?`スポットのみ（月${r.free}回まで無料）`:`週${days.length||"—"}（${daysTxt(days)||"—"}）`;
+      const plan=x.unset?'<b style="color:var(--alert)">⚠ プラン未設定</b>'
+        :x.spotOnly?`スポット利用（月${r.free}回まで無料）`:`週${days.length||"—"}（${daysTxt(days)||"—"}）`;
       const furi=Math.max(0,x.spot-x.billable);
-      return `<tr data-bid="${esc(x.cid)}"${x.hand?' style="background:var(--kids-soft)"':''}>
+      return `<tr data-bid="${esc(x.cid)}"${x.unset?' style="background:var(--warn-soft)"':x.hand?' style="background:var(--kids-soft)"':''}>
         <td><b>${nm(x.c)}</b><small style="color:var(--muted)">${esc(schoolOf(x.c.school)?.short||"")}${esc(String(x.c.grade??""))}年</small></td>
-        <td>${esc(plan)}</td>
+        <td>${plan}</td>
         ${num(x.planned)}${num(x.attended)}${num(x.missed)}${num(x.spot)}${num(furi)}
         ${num(x.billable,true)}${num(yen(x.amount),true)}
         <td><input type="number" min="0" step="1" style="width:5em" value="${x.hand?esc(String(x.billable)):""}"
@@ -4934,7 +4984,7 @@ function billCsvRows(ym){
   for(const x of r.rows){
     const days=daysOf(x.c,ym+"-01");
     rows.push([ymLabel(ym),x.cid,x.c.name||"",x.c.kana||"",schoolOf(x.c.school)?.name||"",x.c.grade??"",
-      x.spotOnly?"スポットのみ":`週${days.length||"—"}（${daysTxt(days)||"—"}）`,
+      x.unset?"プラン未設定":x.spotOnly?"スポット利用":`週${days.length||"—"}（${daysTxt(days)||"—"}）`,
       x.planned,x.attended,x.missed,x.spot,Math.max(0,x.spot-x.billable),
       x.billable,x.auto,x.hand?"はい":"いいえ",x.memo,r.fee,x.spotOnly?r.free:"",x.amount]);
   }
